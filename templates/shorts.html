@@ -1,7 +1,7 @@
 <!-- =========================================================
      BAGAGE — Shortspagina
      Paginaadres in Revidd: …/nl/pages/shorts
-     Versie 2026-12-02: gegevens en streamlink van de reekspagina overnemen (sneller starten). Versie 2026-11-22: sneller starten — de eerste short wordt al opgehaald terwijl de pagina
+     Versie 2026-12-02b: in Chrome/Edge hls.js i.p.v. de trage eigen HLS-speler van Chrome. Versie 2026-12-02: gegevens en streamlink van de reekspagina overnemen (sneller starten). Versie 2026-11-22: sneller starten — de eerste short wordt al opgehaald terwijl de pagina
      zich opbouwt, Revidd-info wordt per short maar één keer gevraagd, de catalogus pas na de
      eerste short, de volgende short alvast klaargezet. Terug/fallback naar /nl (startpagina).
      Posters (staand 1080×1920) staan in de lijst, zodat er nooit een zwart of leeg vlak verschijnt.
@@ -316,7 +316,11 @@ box._paused = el('span', 'paused');
 box.append(video, bar, box._paused, ui);
 let current = -1, muted = true, hls = null, hlsLoading = null, useIframe = false;
 const streams = {};
-const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl');
+/* Zoals op Home: hls.js waar MediaSource werkt (Chrome, Edge, Android); de eigen HLS-speler alleen op iPhone/iPad/Safari
+   of zonder MediaSource. Chrome speelt sinds eind 2026 ook zelf HLS af, maar start dan seconden trager. */
+const mseOk = (() => { try{ return !!window.MediaSource && MediaSource.isTypeSupported('video/mp4; codecs="avc1.42E01E,mp4a.40.2"'); }catch(e){ return false; } })();
+const appleHls = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || (/Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(navigator.userAgent));
+const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl') && (appleHls || !mseOk);
 const loadHlsJs = () => {
 if(window.Hls) return Promise.resolve(window.Hls);
 if(!hlsLoading) hlsLoading = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = HLS_JS; sc.onload = () => ok(window.Hls); sc.onerror = ko; document.head.append(sc); });
