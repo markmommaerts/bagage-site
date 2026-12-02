@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -925,6 +925,95 @@ requestAnimationFrame(tick);
 tick();
 };
 addEventListener('popstate', restoreGuard);
+/* =========================================================
+   GRATIS KIJKEN ZONDER ACCOUNT (test, december 2026)
+   Revidd stuurt een gast bij "Nu kijken" altijd naar het aanmeldscherm, ook bij gratis titels.
+   Voor de titels in GAST_TITELS speelt een gast (Revidd-account "anonymous") de film hier af in de
+   ingesloten Revidd-speler, bovenop de videopagina; daaronder een uitnodiging om een gratis account
+   te maken (kijklijst, verder kijken, duiding). Aangemelde kijkers en betaalde titels: niets verandert.
+   Voorwaarde: het mediabestand staat op Public (Private speelt niet in de ingesloten speler).
+   Later: GAST_TITELS = null → geldt voor alle gratis titels.
+   ========================================================= */
+const GAST_TITELS = ['6ac8b035fd825c855b9e00be']; /* Chili door de ogen van Pablo Neruda */
+const gastInfo = { pad:'', klaar:null };
+const leesPagina = async () => {
+  const pad = location.pathname, id = pageId();
+  if (!id || (GAST_TITELS && GAST_TITELS.indexOf(id) < 0)) { gastInfo.pad = pad; gastInfo.klaar = null; return; }
+  if (gastInfo.pad === pad && gastInfo.klaar) return;
+  gastInfo.pad = pad; gastInfo.klaar = null;
+  try {
+    const html = await (await fetch(pad, { credentials:'include', cache:'no-store' })).text();
+    const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    const st = m && JSON.parse(m[1]).props.initialState;
+    const me = st && st.auth && st.auth.me;
+    let c = null;
+    const zoek = o => { if (c || !o || typeof o !== 'object') return; if (o.id === id && Array.isArray(o.actualmedia)) { c = o; return; } for (const k in o) zoek(o[k]); };
+    zoek(st && st.contentTypes);
+    const media = c && c.actualmedia && c.actualmedia[0];
+    if (location.pathname !== pad) return;
+    gastInfo.klaar = {
+      gast: !me || me.provider === 'anonymous',
+      gratis: !!(c && c.isFree && !(c.tvod || []).length),
+      mid: media && media.id,
+      titel: c && c.title || ''
+    };
+  } catch (e) { /* geen gegevens: Revidd doet zijn gewone werk */ }
+};
+const gastCss = () => {
+  if (document.getElementById('bagage-gast-css')) return;
+  const s = document.createElement('style');
+  s.id = 'bagage-gast-css';
+  s.textContent = '#bagage-gast{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:56px 20px 28px;background:rgba(9,12,13,.96);color:#f4f1e9;font-family:Arial,Helvetica,sans-serif;overflow-y:auto}' +
+    '#bagage-gast .bg-sluit{position:absolute;top:14px;right:16px;width:44px;height:44px;border:1px solid rgba(244,241,233,.45);border-radius:50%;background:rgba(0,0,0,.4);color:#f4f1e9;font-size:22px;line-height:1;cursor:pointer}' +
+    '#bagage-gast .bg-sluit:hover{border-color:#ef6a28}' +
+    '#bagage-gast .bg-speler{width:min(1200px,100%,calc((100vh - 260px) * 16 / 9));aspect-ratio:16/9;background:#000;flex:none}' +
+    '#bagage-gast iframe{display:block;width:100%;height:100%;border:0}' +
+    '#bagage-gast .bg-uitnodiging{width:min(1200px,100%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:18px;border-top:1px solid rgba(244,241,233,.18)}' +
+    '#bagage-gast .bg-uitnodiging p{margin:0;max-width:640px;font-size:15px;line-height:1.55;color:#d8d5ce}' +
+    '#bagage-gast .bg-uitnodiging b{display:block;margin-bottom:4px;font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:400;color:#f4f1e9}' +
+    '#bagage-gast .bg-knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:16px}' +
+    '#bagage-gast .bg-account{display:inline-flex;align-items:center;min-height:46px;padding:13px 20px;background:#ef6a28;color:#111;font-size:14px;font-weight:700;text-decoration:none}' +
+    '#bagage-gast .bg-account:hover{background:#f4844c}' +
+    '#bagage-gast .bg-aanmelden{color:#f4f1e9;font-size:13px;text-decoration:none;border-bottom:1px solid rgba(244,241,233,.5);padding-bottom:2px}' +
+    '#bagage-gast .bg-aanmelden:hover{border-color:#ef6a28}' +
+    '@media(max-width:600px){#bagage-gast{justify-content:flex-start;padding-top:64px}#bagage-gast .bg-uitnodiging b{font-size:18px}}';
+  document.head.appendChild(s);
+};
+const gastSpeler = info => {
+  gastCss();
+  document.getElementById('bagage-gast')?.remove();
+  const terug = encodeURIComponent(location.pathname);
+  const taal = (location.pathname.split('/')[1] || 'nl').match(/^[a-z]{2}$/) ? location.pathname.split('/')[1] : 'nl';
+  const box = document.createElement('div');
+  box.id = 'bagage-gast';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', info.titel || 'Documentaire');
+  box.innerHTML = '<button type="button" class="bg-sluit" aria-label="Sluiten">×</button>' +
+    '<div class="bg-speler"><iframe allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>' +
+    '<div class="bg-uitnodiging"><p><b>Kijk verder met een gratis account</b>Maak een gratis account om je kijklijst bij te houden en verder te kijken waar je stopte. ' +
+    'Met een account lees je bij elke documentaire ook de duiding: achtergrond, context en tips om verder te ontdekken.</p>' +
+    '<div class="bg-knoppen"><a class="bg-account">Gratis account aanmaken →</a><a class="bg-aanmelden">Ik heb al een account</a></div></div>';
+  box.querySelector('iframe').src = 'https://embed.revidd.com/iframe/index.html?mid=' + encodeURIComponent(info.mid) + '&platform=OTT';
+  box.querySelector('.bg-account').href = '/' + taal + '/signup?authRedirect=' + terug;
+  box.querySelector('.bg-aanmelden').href = '/' + taal + '/signin?authRedirect=' + terug;
+  const sluit = () => { box.remove(); document.removeEventListener('keydown', esc, true); };
+  const esc = e => { if (e.key === 'Escape') sluit(); };
+  box.querySelector('.bg-sluit').addEventListener('click', sluit);
+  document.addEventListener('keydown', esc, true);
+  document.body.appendChild(box);
+  box.querySelector('.bg-sluit').focus();
+};
+document.addEventListener('click', e => {
+  const knop = e.target.closest && e.target.closest('button,a,[role="button"]');
+  if (!knop || !/^nu kijken$/i.test((knop.textContent || '').trim())) return;
+  const info = gastInfo.pad === location.pathname && gastInfo.klaar;
+  if (!info || !info.gast || !info.gratis || !info.mid) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  gastSpeler(info);
+}, true);
+let gastPad = '';
+setInterval(() => { if (location.pathname !== gastPad) { gastPad = location.pathname; document.getElementById('bagage-gast')?.remove(); leesPagina(); } }, 700);
 }
 if (!doc.getElementById('bagage-site-fix-js')) {
 const sc = doc.createElement('script');
