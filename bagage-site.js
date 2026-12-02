@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -925,6 +925,35 @@ requestAnimationFrame(tick);
 tick();
 };
 addEventListener('popstate', restoreGuard);
+/* =========================================================
+   BINNENKOMEN VAN BUITENAF OP EEN TITEL VAN EEN REEKS/DOSSIER (december 2026)
+   Een link van buiten de site (nieuwsbrief, Ghost, gedeelde link) naar een titel die in reeksen.js
+   (veld ids) bij een reeks- of partnerpagina hoort, opent die pagina in plaats van de Revidd-videopagina.
+   Alleen bij binnenkomen van buitenaf: klikken binnen de site (bv. Huren of een aflevering op de
+   reekspagina) en terugkomen van Stripe blijven ongewijzigd. Toch de videopagina nodig? Zet ?direct achter het adres.
+   ========================================================= */
+(() => {
+  const id = pageId();
+  if (!id || /[?&]direct\b/.test(location.search)) return;
+  let van = '';
+  try { van = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { van = ''; }
+  if (van === location.hostname || /(^|\.)stripe\.com$/.test(van)) return;
+  const zoek = () => {
+    const r = (window.BAGAGE_REEKSEN || []).find(x => x && x.href && (x.ids || []).indexOf(id) >= 0);
+    if (!r) return;
+    let doel;
+    try { doel = new URL(r.href, location.origin); } catch (e) { return; }
+    if (doel.origin !== location.origin || doel.pathname === location.pathname) return;
+    const taal = (location.pathname.split('/')[1] || '').match(/^[a-z]{2}$/) ? location.pathname.split('/')[1] : 'nl';
+    const pad = doel.pathname.replace(/^\/[a-z]{2}\//, '/' + (taal === 'en' ? 'nl' : taal) + '/') + doel.search + doel.hash;
+    if (!window.__bagageGo(pad, true)) location.replace(pad);
+  };
+  if (window.BAGAGE_REEKSEN) { zoek(); return; }
+  const s = document.createElement('script');
+  s.src = 'https://markmommaerts.github.io/bagage-site/reeksen.js';
+  s.onload = zoek;
+  document.head.appendChild(s);
+})();
 /* =========================================================
    GRATIS KIJKEN ZONDER ACCOUNT (test, december 2026)
    Revidd stuurt een gast bij "Nu kijken" altijd naar het aanmeldscherm, ook bij gratis titels.
