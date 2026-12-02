@@ -230,6 +230,9 @@
 .bagage-reeks .nb-status.is-ok{color:#1d6b3a !important}
 .bagage-reeks .nb-status.is-err{color:var(--orange-dark) !important}
 .bagage-reeks .nb-small{margin:10px 0 0 !important;font-size:12px !important;color:#8a867e !important}
+.bagage-reeks .nb-klaar{margin:0 !important;font-size:16px;line-height:1.5;color:#111 !important}
+.bagage-reeks .nb-klaar a{display:inline-block;margin-top:6px;padding-bottom:2px;border-bottom:2px solid var(--orange);font-weight:700;color:#111;text-decoration:none}
+.bagage-reeks .nb-klaar a:hover{color:var(--orange-dark)}
 
 /* ---------- Gsm en tablet ---------- */
 @media (max-width:900px){

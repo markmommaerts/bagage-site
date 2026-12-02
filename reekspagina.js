@@ -528,7 +528,24 @@
 
   /* ---------- Nieuwsbrief: inschrijven op de nieuwsbrief van deze partner, met label ---------- */
   const form = root.querySelector('.nb-form');
-  if (form) {
+  /* Al ingeschreven (hier, op een andere pagina of via het blok op een detailpagina; zelfde sleutel als bagage-site.js):
+     geen formulier meer. Ghost voegt bij een bestaand lid via dit formulier toch geen nieuwsbrief toe (enkel een aanmeldmail),
+     dus voor een partnernieuwsbrief verwijzen we naar de voorkeuren in Ghost. */
+  const NB_KEY = 'bagageNieuwsbrief';
+  const nbStore = () => { try { return top.localStorage; } catch (e) { try { return localStorage; } catch (err) { return null; } } };
+  const nbKlaar = () => { try { const s = nbStore(); return !!s && s.getItem(NB_KEY) === '1'; } catch (e) { return false; } };
+  const nbOnthoud = () => { try { const s = nbStore(); if (s) s.setItem(NB_KEY, '1'); } catch (e) { /* geen opslag */ } };
+  const nbPartner = cfg.nieuwsbrief && !/^bagage$/i.test(cfg.nieuwsbrief) ? cfg.nieuwsbrief : '';
+  if (form && nbKlaar()) {
+    const p = el('p', 'nb-klaar', 'Je bent ingeschreven op onze nieuwsbrief.');
+    const a = el('a', '', nbPartner ? 'Ook de nieuwsbrief van ' + nbPartner + '? Kies ze bij je voorkeuren →' : 'Lees de Bagage-krant →');
+    a.href = nbPartner ? 'https://bagage.ghost.io/#/portal/account/newsletters' : 'https://bagage.ghost.io/';
+    a.target = '_blank'; a.rel = 'noopener';
+    p.append(' ', a);
+    const box = form.parentElement;
+    box.querySelectorAll('.nb-status, .nb-small').forEach(n => n.remove());
+    form.replaceWith(p);
+  } else if (form) {
     const status = form.parentElement.querySelector('.nb-status');
     const say = (txt, cls) => { status.textContent = txt; status.className = 'nb-status ' + (cls || ''); status.hidden = false; };
     form.addEventListener('submit', async e => {
@@ -543,7 +560,8 @@
         if (cfg.label) body.labels = [cfg.label];
         const r = await fetch(GHOST_MEMBERS + 'send-magic-link/', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
         if (!r.ok) throw new Error('Ghost ' + r.status);
-        form.reset();
+        nbOnthoud();
+        form.remove();
         say('Check je mail: je krijgt een link om je inschrijving te bevestigen of om aan te melden.', 'is-ok');
       } catch (err) {
         console.warn('Nieuwsbrief', err);
