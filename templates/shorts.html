@@ -232,7 +232,15 @@ if(multi) feed.append(cloneFirst.item);
 
 /* Revidd-info per short: één keer ophalen, gedeeld door titel/beeld en speler */
 const infos = {};
+/* Door de reekspagina vooraf opgehaald (reekspagina.js, __bagageShortsVooraf in het bovenste venster): overnemen.
+   Een streamlink ouder dan 30 min wordt niet meer gebruikt. */
+const vooraf = (() => { try{ const x = (host || window).__bagageShortsVooraf; return x && typeof x === 'object' ? x : null; }catch(e){ return null; } })();
+const voorafVan = uid => { const x = vooraf && vooraf[uid]; return x && Date.now() - (x.tijd || 0) < 30 * 60 * 1000 ? x : null; };
 const infoOf = uid => {
+if(!infos[uid] && voorafVan(uid)) infos[uid] = voorafVan(uid).info.catch(() => { delete infos[uid]; return infoOfNet(uid); });
+return infos[uid] || infoOfNet(uid);
+};
+const infoOfNet = uid => {
 if(!infos[uid]) infos[uid] = fetch(INFO(uid)).then(r => { if(!r.ok) throw new Error('info ' + r.status); return r.json(); })
 .catch(e => { delete infos[uid]; throw e; });
 return infos[uid];
@@ -316,6 +324,7 @@ return hlsLoading;
 };
 /* ondertekende streamlink bij Revidd ophalen (dezelfde weg als de Revidd-speler) */
 const streamUrl = uid => {
+if(!streams[uid] && voorafVan(uid) && voorafVan(uid).url) streams[uid] = voorafVan(uid).url.catch(() => { delete streams[uid]; return streamUrl(uid); });
 if(!streams[uid]) streams[uid] = infoOf(uid).then(j => fetch(j.deliveryUrl)).then(r => r.text()).then(t => JSON.parse(atob(t)).url)
 .catch(e => { delete streams[uid]; throw e; });
 return streams[uid];

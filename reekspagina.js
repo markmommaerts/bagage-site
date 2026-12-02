@@ -258,8 +258,24 @@
     const entry = (window.BAGAGE_REEKSEN || []).find(r => r.page === cfg.pagina);
     const uids = (entry && entry.shorts) || [];
     if (!row || !uids.length) return;
-    const infos = await Promise.all(uids.map(uid => fetch('https://api.revidd.com/media/v1/org/public/video/' + encodeURIComponent(uid))
-      .then(r => r.ok ? r.json() : null).then(j => j && j.video ? { uid, v:j.video } : null).catch(() => null)));
+    /* Sneller starten op de Shorts-pagina: de gegevens van elke short (al nodig voor beeld en naam) en,
+       zodra de kijker een short aanwijst of aanraakt, de ondertekende streamlink alvast in het bovenste
+       venster bewaren. De Shorts-pagina (templates/shorts.html) neemt ze daar over i.p.v. ze opnieuw op te vragen. */
+    let vooraf = null;
+    try { const t = window.parent !== window ? window.parent : window; vooraf = t.__bagageShortsVooraf = t.__bagageShortsVooraf || {}; } catch (err) { vooraf = null; }
+    const voorafLink = uid => {
+      const x = vooraf && vooraf[uid];
+      if (!x || x.url) return;
+      x.url = x.info.then(j => fetch(j.deliveryUrl)).then(r => r.text()).then(t => JSON.parse(atob(t)).url)
+        .catch(err => { delete x.url; throw err; });
+      x.url.catch(() => {});
+    };
+    const infos = await Promise.all(uids.map(uid => {
+      const p = fetch('https://api.revidd.com/media/v1/org/public/video/' + encodeURIComponent(uid)).then(r => r.ok ? r.json() : null);
+      if (vooraf && !vooraf[uid]) vooraf[uid] = { info:p.then(j => { if (!j) throw new Error('info'); return j; }), tijd:Date.now() };
+      if (vooraf && vooraf[uid]) vooraf[uid].info.catch(() => { delete vooraf[uid]; });
+      return p.then(j => j && j.video ? { uid, v:j.video } : null).catch(() => null);
+    }));
     const ok = infos.filter(Boolean);
     if (!ok.length) return;
     row.replaceChildren(...ok.map(({ uid, v }) => {
@@ -272,6 +288,7 @@
       pic.append(im, play);
       a.append(pic, el('span', 'short-name', v.name || ''));
       a.setAttribute('aria-label', 'Bekijk de short: ' + (v.name || ''));
+      ['pointerenter', 'touchstart', 'focus'].forEach(ev => a.addEventListener(ev, () => voorafLink(uid), { passive:true, once:true }));
       return a;
     }));
     row.closest('.shorts-promo').classList.add('has-shorts');
