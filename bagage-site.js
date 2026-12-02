@@ -963,7 +963,7 @@ const gastCss = () => {
   if (document.getElementById('bagage-gast-css')) return;
   const s = document.createElement('style');
   s.id = 'bagage-gast-css';
-  s.textContent = '#bagage-gast{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:56px 20px 28px;background:rgba(9,12,13,.96);color:#f4f1e9;font-family:Arial,Helvetica,sans-serif;overflow-y:auto}' +
+  s.textContent = '#bagage-gast{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:56px 20px 28px;background:#090c0d;color:#f4f1e9;font-family:Arial,Helvetica,sans-serif;overflow-y:auto}' +
     '#bagage-gast .bg-sluit{position:absolute;top:14px;right:16px;width:44px;height:44px;border:1px solid rgba(244,241,233,.45);border-radius:50%;background:rgba(0,0,0,.4);color:#f4f1e9;font-size:22px;line-height:1;cursor:pointer}' +
     '#bagage-gast .bg-sluit:hover{border-color:#ef6a28}' +
     '#bagage-gast .bg-speler{width:min(1200px,100%,calc((100vh - 260px) * 16 / 9));aspect-ratio:16/9;background:#000;flex:none}' +
