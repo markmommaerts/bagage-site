@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -42,6 +42,18 @@
     const m = p.match(/\/pages\/([^/?#]+)/);
     return 'bron: ' + (m ? m[1] : 'home');
   };
+  /* dezelfde sleutel als het nieuwsbriefblok op de detailpagina's: wie zich daar of hier inschreef, ziet geen formulier meer */
+  const KEY = 'bagageNieuwsbrief';
+  const opslag = () => { try { return top.localStorage; } catch (e) { try { return localStorage; } catch (err) { return null; } } };
+  const isIngeschreven = () => { try { const s = opslag(); return !!s && s.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const onthoud = () => { try { const s = opslag(); if (s) s.setItem(KEY, '1'); } catch (e) { /* geen opslag */ } };
+  const ingeschrevenBlok = () => {
+    const p = document.createElement('p');
+    p.className = 'bagage-nb-klaar';
+    p.innerHTML = 'Je bent ingeschreven op onze nieuwsbrief. <a target="_blank" rel="noopener">Lees de Bagage-krant <span aria-hidden="true">→</span></a>';
+    p.querySelector('a').href = 'https://bagage.ghost.io/';
+    return p;
+  };
   const css = () => {
     if (document.getElementById('bagage-nb-inline-css')) return;
     const s = document.createElement('style');
@@ -50,11 +62,13 @@
       '.bagage-nb-inline input{flex:1 1 220px;min-width:0;min-height:46px;padding:12px 14px;border:1px solid #b9b4aa;border-radius:0;background:#fff;color:#111;font:400 15px/1.4 Arial,Helvetica,sans-serif}' +
       '.bagage-nb-inline input:focus{outline:2px solid #ef6a28;outline-offset:1px}' +
       '.bagage-nb-inline button{border:0;cursor:pointer}.bagage-nb-inline button[disabled]{opacity:.6;cursor:default}' +
-      '.bagage-nb-status{margin:12px 0 0 !important;font-size:14px !important}.bagage-nb-status.is-ok{color:#1d6b3a !important}.bagage-nb-status.is-err{color:#b63712 !important}';
+      '.bagage-nb-status{margin:12px 0 0 !important;font-size:14px !important}.bagage-nb-status.is-ok{color:#1d6b3a !important}.bagage-nb-status.is-err{color:#b63712 !important}' +
+      '.bagage-nb-klaar{margin:0 !important;font-size:15px;line-height:1.5}.bagage-nb-klaar a{display:inline-block;margin-left:4px;padding-bottom:2px;border-bottom:2px solid #ef6a28;font-weight:700;color:inherit;text-decoration:none}.bagage-nb-klaar a:hover{color:#b63712}';
     document.head.appendChild(s);
   };
   const vervang = a => {
     css();
+    if (isIngeschreven()) { a.replaceWith(ingeschrevenBlok()); return; }
     const form = document.createElement('form');
     form.className = 'bagage-nb-inline';
     form.noValidate = true;
@@ -75,8 +89,10 @@
         const token = await fetch(MEMBERS + 'integrity-token/').then(r => r.ok ? r.text() : '');
         const r = await fetch(MEMBERS + 'send-magic-link/', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ email, emailType:'signup', integrityToken:token, labels:[bron()], newsletters:[{ name:'Bagage' }] }) });
         if (!r.ok) throw new Error('Ghost ' + r.status);
-        form.reset();
-        say('Bijna klaar: bevestig je inschrijving via de mail die we je net stuurden.', 'is-ok');
+        onthoud();
+        form.remove();
+        /* neutraal: Ghost stuurt een bevestigingslink (nieuw) of een aanmeldlink (al ingeschreven) */
+        say('Check je mail: je krijgt een link om je inschrijving te bevestigen of om aan te melden.', 'is-ok');
       } catch (err) {
         console.warn('Nieuwsbrief', err);
         say('Dat lukte niet. Probeer het opnieuw, of schrijf je in via bagage.ghost.io.', 'is-err');
@@ -812,7 +828,7 @@ const token = await fetch(GHOST_MEMBERS + 'integrity-token/').then(r => r.ok ? r
 const r = await fetch(GHOST_MEMBERS + 'send-magic-link/', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ email, emailType:'signup', integrityToken:token, labels:['bron: bagage-site'], newsletters:[{ name:'Bagage' }] }) });
 if (!r.ok) throw new Error('Ghost ' + r.status);
 form.remove();
-say('Check je mail om de inschrijving te bevestigen.', 'nb-ok');
+say('Check je mail: je krijgt een link om je inschrijving te bevestigen of om aan te melden.', 'nb-ok');
 try { localStorage.setItem('bagageNieuwsbrief', '1'); } catch (err) { /* geen opslag */ }
 } catch (err) {
 say('Dat lukte niet. Probeer het opnieuw, of schrijf je in via bagage.ghost.io.', 'nb-err');

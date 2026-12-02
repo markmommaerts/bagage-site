@@ -544,7 +544,7 @@
         const r = await fetch(GHOST_MEMBERS + 'send-magic-link/', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
         if (!r.ok) throw new Error('Ghost ' + r.status);
         form.reset();
-        say('Bijna klaar: bevestig je inschrijving via de mail die we je net stuurden.', 'is-ok');
+        say('Check je mail: je krijgt een link om je inschrijving te bevestigen of om aan te melden.', 'is-ok');
       } catch (err) {
         console.warn('Nieuwsbrief', err);
         say('Dat lukte niet. Probeer het opnieuw, of schrijf je in via bagage.ghost.io.', 'is-err');
