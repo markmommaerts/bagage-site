@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -906,10 +906,17 @@ const wTo = window.scrollTo, wS = window.scroll;
 const tTop = (a, b) => (a && typeof a === 'object') ? a.top : b;
 window.scrollTo = function (a, b) { const t = tTop(a, b); if (t !== undefined && +t < minY) return; return wTo.apply(this, arguments); };
 window.scroll = function (a, b) { const t = tTop(a, b); if (t !== undefined && +t < minY) return; return wS.apply(this, arguments); };
+/* Revidd roept bij terugkeer herhaaldelijk .bg-bodyBg.scrollTo(0) aan: ook dat tegenhouden, anders duwen wij en
+   Revidd om beurt (pagina springt ± 2 s op en neer tussen de bewaarde plek en bovenaan, december 2026) */
+const eTo = Element.prototype.scrollTo, eS = Element.prototype.scroll;
+els.forEach(el => {
+el.scrollTo = function (a, b) { const t = tTop(a, b); if (t !== undefined && +t < minY) return; return eTo.apply(this, arguments); };
+el.scroll = function (a, b) { const t = tTop(a, b); if (t !== undefined && +t < minY) return; return eS.apply(this, arguments); };
+});
 let done = false;
 const release = () => {
 if (done) return; done = true;
-els.forEach(el => { delete el.scrollTop; });
+els.forEach(el => { delete el.scrollTop; delete el.scrollTo; delete el.scroll; });
 window.scrollTo = wTo; window.scroll = wS;
 hold.remove();
 };
