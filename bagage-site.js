@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -898,28 +898,43 @@ if (!p.textContent.trim() && !p.querySelector('img,svg')) (p.closest('div.cursor
 });
 }).observe(document.body, { childList: true, subtree: true, characterData: true });
 /* KIJKLIJST VOOR GASTEN (december 2026): Revidd toont "Kijklijst" in het menu ook aan wie niet ingelogd is
-   (een gast krijgt een anonieme sessie) en opent dan een lege lijst. Een gast gaat in de plaats naar Inloggen
-   en komt na het inloggen op zijn kijklijst terecht. */
+   (een gast krijgt een anonieme sessie) en opent dan een lege lijst. Voor gasten verbergen we het menu-item
+   (bovenbalk en uitklapmenu); wie het adres toch rechtstreeks opent, gaat naar Inloggen en daarna naar zijn kijklijst. */
 (() => {
-const isGast = () => [...document.querySelectorAll('a[href*="signin?authRedirect"]')].some(a => !a.closest('#bagage-gast'));
-const taal = () => { const t = location.pathname.split('/')[1] || ''; return /^[a-z]{2}$/.test(t) ? t : 'nl'; };
-const naarInloggen = replace => {
-const url = '/' + taal() + '/signin?authRedirect=' + encodeURIComponent('/' + taal() + '/list/watchlist');
-if (!window.__bagageGo(url, replace)) { if (replace) location.replace(url); else location.href = url; }
+let startAnoniem = false;
+try { const nd = JSON.parse(document.getElementById('__NEXT_DATA__').textContent); startAnoniem = (((nd.props || {}).initialState || {}).auth || {}).provider === 'anonymous'; } catch (e) {}
+const inlogLink = () => [...document.querySelectorAll('a[href*="/signin"]')].some(a => !a.closest('#bagage-gast'));
+/* bovenbalk of uitklapmenu in beeld: dan zegt de Inloggen-link het zeker; anders (gsm, menu dicht) de toestand bij het laden */
+const isGast = () => inlogLink() || (!document.querySelector('.MuiDrawer-paper, div.bg-nav a[href*="/pages/"]') && startAnoniem);
+const WL = /^(kijklijst|watchlist)$/i;
+const css = document.createElement('style');
+css.textContent = 'html[data-bagage-gast] a[href$="/list/watchlist"]{display:none!important}';
+document.head.append(css);
+const verberg = () => {
+const g = isGast();
+if (g !== document.documentElement.hasAttribute('data-bagage-gast')) document.documentElement.toggleAttribute('data-bagage-gast', g);
+document.querySelectorAll('.MuiDrawer-paper .rd-menu__item span').forEach(sp => {
+if (!WL.test(sp.textContent.trim())) return;
+const li = sp.closest('li') || sp.closest('.rd-menu__item');
+if (g) li.style.setProperty('display', 'none', 'important'); else li.style.removeProperty('display');
+});
 };
-document.addEventListener('click', e => {
-const a = e.target.closest && e.target.closest('a[href]');
-if (!a || !/\/list\/watchlist\/?$/.test(new URL(a.getAttribute('href'), location.href).pathname) || !isGast()) return;
-e.preventDefault(); e.stopImmediatePropagation();
-naarInloggen(false);
-}, true);
+let tm = 0;
+new MutationObserver(() => { if (!tm) tm = setTimeout(() => { tm = 0; verberg(); }, 60); }).observe(document.body, { childList: true, subtree: true });
+verberg();
+const taal = () => { const t = location.pathname.split('/')[1] || ''; return /^[a-z]{2}$/.test(t) ? t : 'nl'; };
 let bezig = 0;
 const check = () => {
 if (bezig || !/\/list\/watchlist\/?$/.test(location.pathname)) return;
 let n = 0;
 const kijk = () => {
 if (!/\/list\/watchlist\/?$/.test(location.pathname)) { bezig = 0; return; }
-if (isGast()) { bezig = 0; naarInloggen(true); return; }
+if (isGast()) {
+bezig = 0;
+const url = '/' + taal() + '/signin?authRedirect=' + encodeURIComponent('/' + taal() + '/list/watchlist');
+if (!window.__bagageGo(url, true)) location.replace(url);
+return;
+}
 if (++n < 20) setTimeout(kijk, 150); else bezig = 0;
 };
 bezig = 1; kijk();
