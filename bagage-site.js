@@ -523,7 +523,7 @@ try { if (url) shortsMode(new URL(url, location.href).pathname); } catch (e) {}
 try { if (url && k === 'pushState') { const naar = new URL(url, location.href).pathname; if (naar !== location.pathname) zetVan(location.pathname + location.search, naar); } } catch (e) {}
 /* Bewaarde scrollpositie hoort alleen bij de stap waarop op een link in de pagina geklikt werd. Verlaat je die pagina
    anders (menu, logo, zoeken), dan vervalt ze; anders sprong een latere terugkeer naar een oude plek (december 2026). */
-try { if (url && k === 'pushState') { const sp = JSON.parse(sessionStorage.getItem('bagageHomeScroll') || 'null'); if (sp && sp.path === location.pathname && Date.now() - sp.t > 1500) sessionStorage.removeItem('bagageHomeScroll'); } } catch (e) {}
+try { if (url && k === 'pushState') { const sp = JSON.parse(sessionStorage.getItem('bagageHomeScroll') || 'null'); if (sp && sp.path === location.pathname && Date.now() - sp.t > 10000) sessionStorage.removeItem('bagageHomeScroll'); } } catch (e) {}
 return orig.apply(this, arguments);
 };
 });
