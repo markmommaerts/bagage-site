@@ -1255,7 +1255,7 @@ tl.textContent = T + '{display:-webkit-box!important;-webkit-box-orient:vertical
 '.bagage-catalogus .card .theme{display:none!important}';
 document.head.append(tl);
 }
-/* Startpagina (december 2026): bij "Reeksen & dossiers" een korte inhoud onder elke kaart (veld inhoud of tekst uit
+/* Startpagina (december 2026): bij "Reeksen & dossiers" een korte inhoud onder elke kaart (veld tekst uit
    reeksen.js) en bij "Shorts" een zin die uitlegt wat de shorts zijn. Zonder deze info wist je op Home niet waarover het ging. */
 if (document.getElementById('bagage-landing') && !document.getElementById('bagage-home-uitleg')) {
 const hu = document.createElement('style');
@@ -1270,7 +1270,7 @@ const pad = u => { try { return new URL(u, location.href).pathname.replace(/\/+$
 document.querySelectorAll('#bagage-landing .partner-card').forEach(a => {
 if (a.querySelector('.partner-inhoud')) return;
 const r = L.find(x => pad(x.href) === pad(a.href));
-const txt = r && (r.inhoud || r.tekst);
+const txt = r && r.tekst;
 if (!txt) return;
 const p = document.createElement('p');
 p.className = 'partner-inhoud';
