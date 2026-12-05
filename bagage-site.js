@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -966,21 +966,28 @@ const ITEMS = [['Welkom', ''], ['Catalogus', '/pages/catalogus'], ['Reeksen & do
 const css = document.createElement('style');
 css.id = 'bagage-gastmenu-css';
 css.textContent =
-/* zelfde opmaak als Revidds eigen menu op de andere pagina's (Open Sans 14 px, hoofdletters, rechts naast Zoeken/Inloggen) */
+/* zelfde opmaak en gedrag als Revidds eigen menu op de andere pagina's: Open Sans 14 px in hoofdletters; bij aanwijzen
+   een dunne lijn die van links inschuift, actieve pagina halfvet met een lijn van 2 px; smaller dan 1025 px een zwarte
+   lade van links (320 px) met sluitkruis, de menu-items en daaronder Inloggen */
 '#bagage-gastmenu{display:flex;align-items:center;margin-left:auto;font-family:"Open Sans",Arial,sans-serif}' +
 '#bagage-gastmenu~a.ml-auto{margin-left:32px!important}' +
 '#bagage-gastmenu .gm-links{display:flex;align-items:center;gap:24px}' +
-'#bagage-gastmenu .gm-links a{position:relative;padding:6px 0;color:var(--color-mainText,#fff);font-size:14px;font-weight:400;line-height:1.45;text-transform:uppercase;text-decoration:none;white-space:nowrap}' +
-'#bagage-gastmenu .gm-links a[aria-current]{font-weight:600}#bagage-gastmenu .gm-links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor}' +
-'#bagage-gastmenu .gm-links a:hover{opacity:.8}' +
+'#bagage-gastmenu .gm-links a{position:relative;display:inline-block;padding:3px 0;color:var(--color-mainText,#fff);font-size:14px;font-weight:400;line-height:1.5;text-transform:uppercase;text-decoration:none;white-space:nowrap}' +
+'#bagage-gastmenu .gm-links a::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--color-mainText,#fff);transform:scaleX(0);transform-origin:right bottom;transition:transform .25s ease-out}' +
+'#bagage-gastmenu .gm-links a:hover::before,#bagage-gastmenu .gm-links a:focus-visible::before{transform:scaleX(1);transform-origin:left bottom}#bagage-gastmenu .gm-links a:focus-visible{outline:none}' +
+'#bagage-gastmenu .gm-links a[aria-current]{font-weight:600}#bagage-gastmenu .gm-links a[aria-current]::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--color-mainText,#fff)}' +
 '#bagage-gastmenu .gm-knop{display:none;width:48px;height:48px;margin:0 8px 0 -10px;padding:8px;border:0;background:none;color:var(--color-mainText,#fff);cursor:pointer}' +
-'#bagage-gastmenu .gm-knop svg{display:block;width:32px;height:32px;fill:currentColor}' +
-'#bagage-gastmenu .gm-paneel{display:none}' +
+'#bagage-gastmenu svg{display:block;width:32px;height:32px;fill:currentColor}' +
+'#bagage-gastmenu .gm-scherm,#bagage-gastmenu .gm-lade{display:none}' +
 '@media(max-width:1024px){#bagage-gastmenu{order:-1;margin-left:0}#bagage-gastmenu~a.ml-auto{margin-left:auto!important}#bagage-gastmenu .gm-links{display:none}#bagage-gastmenu .gm-knop{display:block}' +
-'#bagage-gastmenu.open .gm-paneel{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--gm-top,72px);z-index:60;padding:8px 0 14px;background:#f7f4ee;border-bottom:1px solid #ddd6c8;box-shadow:0 8px 24px rgba(26,26,24,.18)}' +
-'#bagage-gastmenu .gm-paneel a{display:block;padding:14px 24px;color:#1a1a18;font-size:14px;font-weight:400;text-transform:uppercase;text-decoration:none}' +
-'#bagage-gastmenu .gm-paneel a[aria-current]{font-weight:600}' +
-'#bagage-gastmenu .gm-paneel a+a{border-top:1px solid #e6e0d4}#bagage-gastmenu .gm-paneel a:hover,#bagage-gastmenu .gm-paneel a:focus-visible{color:#b63712;outline:none}}';
+'#bagage-gastmenu .gm-scherm{display:block;position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .225s ease,visibility 0s linear .225s}' +
+'#bagage-gastmenu .gm-lade{display:block;position:fixed;left:0;top:0;bottom:0;z-index:1301;width:320px;max-width:85vw;overflow-y:auto;background:#000;color:#fff;transform:translateX(-100%);transition:transform .225s cubic-bezier(0,0,.2,1)}' +
+'#bagage-gastmenu.open .gm-scherm{opacity:1;visibility:visible;transition:opacity .225s ease}#bagage-gastmenu.open .gm-lade{transform:none}' +
+'#bagage-gastmenu .gm-sluit{display:block;margin:12px 12px 12px auto;padding:0;border:0;background:none;color:#fff;cursor:pointer}' +
+'#bagage-gastmenu .gm-lade nav a,#bagage-gastmenu .gm-lade .gm-items a{display:block;padding:7px 16px;color:#fff;font-size:14px;font-weight:600;line-height:19px;text-transform:uppercase;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+'#bagage-gastmenu .gm-lade .gm-items{padding-bottom:16px;border-bottom:2px solid #444}' +
+'#bagage-gastmenu .gm-lade .gm-inlog{display:block;padding:16px;color:#fff;font-size:14px;font-weight:600;text-decoration:none}' +
+'#bagage-gastmenu .gm-lade a:hover,#bagage-gastmenu .gm-lade a:focus-visible{opacity:.75;outline:none}}';
 document.head.append(css);
 const taal = () => { const t = location.pathname.split('/')[1] || ''; return /^[a-z]{2}$/.test(t) && t !== 'en' ? t : 'nl'; };
 const sluit = m => { m.classList.remove('open'); const k = m.querySelector('.gm-knop'); if (k) k.setAttribute('aria-expanded', 'false'); };
@@ -989,14 +996,14 @@ const m = document.createElement('nav');
 m.id = 'bagage-gastmenu';
 m.setAttribute('aria-label', 'Hoofdmenu');
 const links = ITEMS.map(([t, p]) => '<a href="/' + taal() + p + '"></a>').join('');
-m.innerHTML = '<button type="button" class="gm-knop" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>' +
-'<div class="gm-links">' + links + '</div><div class="gm-paneel">' + links + '</div>';
-m.querySelectorAll('a').forEach((a, i) => { a.textContent = ITEMS[i % ITEMS.length][0]; if (!ITEMS[i % ITEMS.length][1]) a.setAttribute('aria-current', 'page'); });
+m.innerHTML = '<button type="button" class="gm-knop" aria-label="Menu openen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>' +
+'<div class="gm-links">' + links + '</div>' +
+'<div class="gm-scherm"></div><div class="gm-lade" role="dialog" aria-label="Menu"><button type="button" class="gm-sluit" aria-label="Menu sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>' +
+'<div class="gm-items">' + links + '</div><a class="gm-inlog" href="/' + taal() + '/signin">Inloggen</a></div>';
+m.querySelectorAll('.gm-links a, .gm-items a').forEach((a, i) => { a.textContent = ITEMS[i % ITEMS.length][0]; if (!ITEMS[i % ITEMS.length][1]) a.setAttribute('aria-current', 'page'); });
 const knop = m.querySelector('.gm-knop');
 knop.addEventListener('click', e => {
 e.stopPropagation();
-const kop = m.closest('.fixed');
-if (kop) m.style.setProperty('--gm-top', Math.round(kop.getBoundingClientRect().bottom) + 'px');
 const open = !m.classList.contains('open');
 m.classList.toggle('open', open);
 knop.setAttribute('aria-expanded', String(open));
@@ -1009,6 +1016,8 @@ sluit(m);
 const url = a.getAttribute('href');
 if (!(window.__bagageGo && window.__bagageGo(url))) location.href = url;
 });
+m.querySelector('.gm-sluit').addEventListener('click', e => { e.stopPropagation(); sluit(m); });
+m.querySelector('.gm-scherm').addEventListener('click', e => { e.stopPropagation(); sluit(m); });
 return m;
 };
 document.addEventListener('click', e => { const m = document.getElementById('bagage-gastmenu'); if (m && !m.contains(e.target)) sluit(m); });
@@ -1021,7 +1030,7 @@ e.preventDefault(); e.stopPropagation();
 if (!(window.__bagageGo && window.__bagageGo(url))) location.href = url;
 }, true);
 document.addEventListener('keydown', e => { const m = document.getElementById('bagage-gastmenu'); if (m && e.key === 'Escape') sluit(m); });
-document.addEventListener('scroll', () => { const m = document.getElementById('bagage-gastmenu'); if (m && m.classList.contains('open')) sluit(m); }, { capture:true, passive:true });
+document.addEventListener('scroll', e => { const m = document.getElementById('bagage-gastmenu'); if (m && m.classList.contains('open') && !(e.target instanceof Node && m.contains(e.target))) sluit(m); }, { capture:true, passive:true });
 const zet = () => {
 const logo = document.querySelector('img[alt="NavLogo"]');
 const kop = logo && logo.closest('.fixed');
@@ -1236,13 +1245,14 @@ const tl = document.createElement('style');
 tl.id = 'bagage-thema-label';
 const T = '#bagage-landing .card .theme,.bagage-catalogus .card .theme';
 tl.textContent = T + '{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;width:100%!important;height:calc(2 * 1.45em)!important;min-height:0!important;margin-top:8px!important;padding:0!important;overflow:hidden!important;background:none!important;color:#8a867e!important;font-size:10.5px!important;font-weight:400!important;letter-spacing:.08em!important;line-height:1.45!important;text-transform:uppercase}' +
-'@media(min-width:821px){#bagage-landing .card:not(:has(.theme)) .title,.bagage-catalogus .card:not(:has(.theme)) .title{margin-bottom:calc(8px + 2 * 1.45 * 10.5px)!important}}' +
 '@media(max-width:820px){' + T + '{font-size:10px!important}}' +
-/* titels tot 3 regels voluit; thema meteen onder de titel (ook bij een titel van 1 regel); prijs onderaan, zodat de knoppen per rij op één lijn blijven */
+/* titels tot 3 regels voluit; thema meteen onder de titel; prijs/Gratis meteen daaronder (geen witruimte meer) */
 '#bagage-landing .card .title,.bagage-catalogus .card .title{-webkit-line-clamp:3!important;height:auto!important;min-height:0!important;line-height:1.15!important;margin-bottom:0!important}' +
-'#bagage-landing .card .theme,.bagage-catalogus .card .theme{height:auto!important;max-height:calc(2 * 1.45em);margin-top:6px!important;margin-bottom:10px!important}' +
-'#bagage-landing .card:not(:has(.theme)) .title,.bagage-catalogus .card:not(:has(.theme)) .title{margin-bottom:10px!important}' +
-'#bagage-landing .card .price,.bagage-catalogus .card .price{margin-top:auto!important}';
+'#bagage-landing .card .theme,.bagage-catalogus .card .theme{height:auto!important;max-height:calc(2 * 1.45em);margin-top:6px!important;margin-bottom:0!important}' +
+'#bagage-landing .card:not(:has(.theme)) .title,.bagage-catalogus .card:not(:has(.theme)) .title{margin-bottom:0!important}' +
+'#bagage-landing .card .price,.bagage-catalogus .card .price{margin-top:10px!important}' +
+/* catalogus: geen thema's onder de titels (die dienen alleen om titels achter de schermen bij een thema te zetten) */
+'.bagage-catalogus .card .theme{display:none!important}';
 document.head.append(tl);
 }
 /* Logo in de eigen footer (december 2026): groter en in de inktkleur van de site i.p.v. blauwgrijs */
