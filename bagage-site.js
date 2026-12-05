@@ -1342,7 +1342,7 @@ out.push(s + '{color:' + INK + '!important' + (el && heeftOranjeLijn(el) ? '' : 
 return;
 }
 if (el && (el.tagName === 'A' || el.tagName === 'BUTTON')) { out.push(s + '{color:' + INK + '!important' + (heeftOranjeLijn(el) ? '' : ';' + LIJN) + '}'); return; }
-if (el && getComputedStyle(el).display === 'inline' && el.parentElement && /^(P|LI|H\d)$/.test(el.parentElement.tagName)) { out.push(s + '{color:' + INK + '!important}'); return; }
+if (el && el.parentElement && /^(P|LI|H\d)$/.test(el.parentElement.tagName) && (/^(STRONG|EM|B|I|SPAN|MARK)$/.test(el.tagName) || getComputedStyle(el).display === 'inline')) { out.push(s + '{color:' + INK + '!important}'); return; }
 out.push(s + '{color:' + GRIJS + '!important}', s + '::before' + STREEP);
 });
 }
