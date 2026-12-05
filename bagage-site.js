@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -1365,6 +1365,108 @@ let t = 0;
 new MutationObserver(() => { clearTimeout(t); t = setTimeout(bouw, 400); }).observe(document.documentElement, { childList: true, subtree: true });
 addEventListener('load', bouw);
 setTimeout(bouw, 2500);
+})();
+/* EÉN SYSTEEM VOOR LABELS EN BLOKKEN (december 2026). Elke vorm heeft één betekenis, op elke pagina:
+   - oranje vlak = iets dat je doet (knop)
+   - grijze hoofdletters met oranje streepje = wat het is (soort + omvang), bv. — REEKS · 5 DELEN
+   - grijze hoofdletters zonder streepje = waarover het gaat (thema's)
+   - dunne kader = wat het kost of hoe lang je toegang hebt (prijs, kijktermijn, beschikbaarheid)
+   - goud = alleen de partner
+   Geel/grijs gevulde labels worden omgezet: op een beeld naar een soortlabel op een donkere band, elders naar een kader.
+   De metaregels in de hero (Home) en bovenaan de reekspagina's worden in dezelfde volgorde gezet: soort, thema, kader. */
+(() => {
+if (document.getElementById('bagage-systeem')) return;
+const THEMA = /\b(kunst|cultuur|geschiedenis|natuur|filosofie|religie|mens|samenleving|wetenschap|technologie|bestemmingen|biografie|ecologie|klimaat|reizen|muziek|architectuur)\b/i;
+const st = document.createElement('style');
+st.id = 'bagage-systeem';
+const STREEP = 'content:"";display:inline-block;width:14px;height:2px;margin-right:8px;vertical-align:.3em;background:#ef6a28';
+st.textContent =
+/* soortlabel op een beeld (Reeksen & dossiers, Meer reeksen & dossiers) */
+'.bg-beeldlabel{background:rgba(9,12,13,.78)!important;color:#f4f1e9!important;border:0!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important}' +
+'.bg-beeldlabel::before{' + STREEP + '}' +
+/* kader op een lichte achtergrond (bv. kijktermijn op Prijzen & FAQ) */
+'.bg-kader{background:transparent!important;border:1px solid #9a968e!important;color:#1a1a18!important;font-weight:400!important;letter-spacing:.02em!important;text-transform:none!important;box-shadow:none!important}' +
+'.bg-kader.op-donker{border-color:rgba(244,241,233,.45)!important;color:#f4f1e9!important}' +
+/* metaregel: soort · details, thema op een eigen regel, prijs/toegang in een kader */
+'.bg-meta{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 14px}' +
+'.bg-meta .bm-soort{font:700 11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f4f1e9;text-shadow:0 1px 6px rgba(0,0,0,.55)}' +
+'.bg-meta .bm-soort::before{' + STREEP + '}' +
+'.bg-meta .bm-thema{font:400 11px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c8c6c0;text-shadow:0 1px 6px rgba(0,0,0,.55)}' +
+'.bg-meta .bm-kader{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid rgba(244,241,233,.45);color:#f4f1e9;font:400 12px/1.4 Arial,Helvetica,sans-serif;background:none}' +
+/* reekspagina: kaders weg, één regel soort · details, thema eronder */
+'.bagage-reeks .meta-row.bg-meta{justify-content:center;gap:8px 0}' +
+'.bagage-reeks .meta-row.bg-meta span{padding:0!important;border:0!important;background:none!important;color:#f4f1e9!important;font:700 11px/1.4 Arial,Helvetica,sans-serif!important;letter-spacing:.12em!important}' +
+'.bagage-reeks .meta-row.bg-meta span.bm-detail::before{content:"·";margin:0 10px;color:#a8a397}' +
+'.bagage-reeks .meta-row.bg-meta span.bm-soort::before{' + STREEP + '}' +
+/* goud alleen voor de partner: aanwijzen op donker wordt oranje */
+'#bagage-landing .manifest .cta-line:hover{color:#ef6a28!important}' +
+'.bagage-reeks .meta-row.bg-meta span.bm-thema{flex-basis:100%;text-align:center;margin-top:4px;font-weight:400!important;letter-spacing:.1em!important;color:#c8c6c0!important}';
+document.head.append(st);
+const GOUD = /rgba?\(\s*232,\s*182,\s*84/;
+const GRIJSVLAK = /rgba?\(\s*221,\s*214,\s*200/;
+const lum = c => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c || ''); if (!m || (m[4] !== undefined && +m[4] < .5)) return null; return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255; };
+const opDonker = el => { for (let e = el.parentElement; e && e.nodeType === 1; e = e.parentElement) { const l = lum(getComputedStyle(e).backgroundColor); if (l !== null) return l < .35; } return false; };
+const soortTekst = t => {
+t = t.trim();
+let m = /^(\d+)-delige reeks$/i.exec(t); if (m) return 'Reeks · ' + m[1] + ' delen';
+if (/^1 documentaire$/i.test(t)) return 'Documentaire';
+m = /^(\d+) documentaires$/i.exec(t); if (m) return 'Dossier · ' + m[1] + ' documentaires';
+return t;
+};
+const heroMeta = () => {
+document.querySelectorAll('#bagage-landing .hero .meta:not(.bg-meta)').forEach(m => {
+const kids = [...m.children];
+const thema = kids.find(k => k.classList.contains('tag'));
+const prijs = kids.find(k => k.classList.contains('price'));
+const besch = kids.find(k => /^beschikbaar/i.test(k.textContent.trim()));
+const soort = kids.find(k => k !== thema && k !== prijs && k !== besch && k.getAttribute('aria-hidden') !== 'true' && k.textContent.trim());
+const nieuw = [];
+if (soort) { const s = document.createElement('span'); s.className = 'bm-soort'; s.textContent = soortTekst(soort.textContent); nieuw.push(s); }
+if (thema) { const s = document.createElement('span'); s.className = 'bm-thema'; s.textContent = thema.textContent.trim(); nieuw.push(s); }
+if (prijs || besch) {
+const s = document.createElement('span'); s.className = 'bm-kader';
+const b = besch ? besch.textContent.trim() : '';
+s.textContent = [prijs ? prijs.textContent.trim() : '', b ? b.charAt(0).toLowerCase() + b.slice(1) : ''].filter(Boolean).join(' · ');
+nieuw.push(s);
+}
+if (!nieuw.length) return;
+m.replaceChildren(...nieuw);
+m.classList.add('bg-meta');
+});
+};
+const reeksMeta = () => {
+document.querySelectorAll('.bagage-reeks .meta-row:not(.bg-meta)').forEach(m => {
+const spans = [...m.querySelectorAll(':scope > span')];
+if (!spans.length) return;
+spans.forEach((s, i) => {
+const t = s.textContent.trim();
+if (i > 0 && THEMA.test(t) && !/versie|min|hd|\d/i.test(t)) s.classList.add('bm-thema');
+else if (i === 0) s.classList.add('bm-soort');
+else s.classList.add('bm-detail');
+});
+/* thema achteraan, op een eigen regel */
+spans.filter(s => s.classList.contains('bm-thema')).forEach(s => m.append(s));
+m.classList.add('bg-meta');
+});
+};
+const vlakken = () => {
+document.querySelectorAll('body *:not(.bg-kader):not(.bg-beeldlabel)').forEach(e => {
+if (e.closest('.bg-meta')) return;
+const t = e.textContent.trim();
+if (!t || t.length > 45 || e.children.length) return;
+const bg = getComputedStyle(e).backgroundColor;
+if (!GOUD.test(bg) && !GRIJSVLAK.test(bg)) return;
+if (/^(BUTTON|A|INPUT|SELECT)$/.test(e.tagName) || e.closest('button, [role="button"]')) return;
+if (e.closest('.partner-visual, .poster, .pk-visual, [class*="visual"], [class*="poster"]') || /pk-type|partner-type/.test(e.className)) { e.classList.add('bg-beeldlabel'); return; }
+e.classList.add('bg-kader');
+if (opDonker(e)) e.classList.add('op-donker');
+});
+};
+const alles = () => { try { heroMeta(); reeksMeta(); vlakken(); } catch (err) { /* niets */ } };
+alles();
+let t = 0;
+new MutationObserver(() => { clearTimeout(t); t = setTimeout(alles, 300); }).observe(document.documentElement, { childList: true, subtree: true });
+addEventListener('load', alles);
 })();
 /* Logo in de eigen footer (december 2026): groter en in de inktkleur van de site i.p.v. blauwgrijs */
 if (!document.getElementById('bagage-footlogo')) {
