@@ -1265,7 +1265,7 @@ hu.id = 'bagage-home-uitleg';
 hu.textContent = '#bagage-landing .partner-card .partner-inhoud{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:10px 0 0;color:var(--ink-soft,#55534f);font-size:15px;line-height:1.5}' +
 '#bagage-landing #shorts .head p.shorts-uitleg{max-width:560px;margin:12px 0 0;color:var(--ink-soft,#55534f);font-size:16px;line-height:1.5}';
 document.head.append(hu);
-const SHORTS_UITLEG = 'Een voorsmaakje van onze documentaires, in minder dan een minuut. Smaakt het naar meer? Bij elke short vind je de volledige documentaire.';
+const SHORTS_UITLEG = 'Een voorsmaakje van onze documentaires, in minder dan een minuut. Smaakt het naar meer? Bij elke short vind je de link naar de volledige documentaire.';
 const vulAan = () => {
 const L = Array.isArray(window.BAGAGE_REEKSEN) ? window.BAGAGE_REEKSEN : [];
 const pad = u => { try { return new URL(u, location.href).pathname.replace(/\/+$/, ''); } catch (e) { return ''; } };
