@@ -15,6 +15,8 @@
    image   beeld (zonder ?width=…)
    partner { name, plaats, logo, site }  — weglaten = eigen BAGAGE-selectie
    tekst   korte beschrijving (pagina Reeksen & dossiers)
+   inhoud  optioneel: 1–2 zinnen over waar de reeks over gaat, onder de titel van de kaart op Home
+           (weglaten = tekst)
    home    true = tonen op Home (maximaal 3, in volgorde van deze lijst)
    ids     Revidd-id's van de titels: links naar die titels gaan dan naar deze pagina
    anker   optioneel: ankernaam op Reeksen & dossiers (…/partnerkeuze#anker)
@@ -43,6 +45,7 @@ window.BAGAGE_REEKSEN = [
       logo:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/bfffc150-63be-45ce-8373-ee92c0bafcb1.png',
       site:'https://www.inflandersfields.be/' },
     tekst:'Het museum over de Eerste Wereldoorlog brengt samen met BAGAGE deze reeks, vanuit de mensen die de oorlog meemaakten. Met extra context via tentoonstellingen en getuigenissen.',
+    inhoud:'De Eerste Wereldoorlog opnieuw zichtbaar gemaakt via gerestaureerde archiefbeelden, internationale bronnen en heldere historische duiding.',
     home:true,
     ids:['6acbbe9bf75648400cbb0473', '6a996b9cb6a6cc4adaee6a8b'] },
 
@@ -54,6 +57,7 @@ window.BAGAGE_REEKSEN = [
       logo:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/8d7ee51c-65e7-4484-aad9-c7fdd66b4fe0.png',
       site:'https://www.goodplanet.be/nl/' },
     tekst:'Al bijna dertig jaar maakt GoodPlanet duurzaamheid toegankelijk. Samen met BAGAGE bundelen ze vier natuurdocumentaires rond de blik van Yann Arthus-Bertrand.',
+    inhoud:'Vier natuurdocumentaires door de blik van fotograaf Yann Arthus-Bertrand, die de aarde vanuit de lucht in beeld brengt.',
     home:true,
     ids:['6afec0f2a8754e911817345d'] },
 
