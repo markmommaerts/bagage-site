@@ -1269,7 +1269,7 @@ document.head.append(tl);
 if (document.getElementById('bagage-landing') && !document.getElementById('bagage-home-uitleg')) {
 const hu = document.createElement('style');
 hu.id = 'bagage-home-uitleg';
-hu.textContent = '#bagage-landing .partner-card .partner-inhoud{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:10px 0 0;color:var(--ink-soft,#55534f);font-size:15px;line-height:1.5}' +
+hu.textContent = '#bagage-landing .partner-card .partner-inhoud{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:10px 0 0;color:var(--ink-soft,#55534f);font-size:15px;line-height:1.5}' +
 '#bagage-landing #shorts .head p.shorts-uitleg{max-width:560px;margin:12px 0 0;color:var(--ink-soft,#55534f);font-size:16px;line-height:1.5}';
 document.head.append(hu);
 const SHORTS_UITLEG = 'Een voorsmaakje van onze documentaires, in minder dan een minuut. Smaakt het naar meer? Bij elke short vind je de link naar de volledige documentaire.';
@@ -1385,7 +1385,7 @@ st.textContent =
 '.bg-beeldlabel{background:rgba(9,12,13,.78)!important;color:#f4f1e9!important;border:0!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important}' +
 '.bg-beeldlabel::before{' + STREEP + '}' +
 /* kader op een lichte achtergrond (bv. kijktermijn op Prijzen & FAQ) */
-'.bg-kader{background:transparent!important;border:1px solid #9a968e!important;color:#1a1a18!important;font-weight:400!important;letter-spacing:.02em!important;text-transform:none!important;box-shadow:none!important}' +
+'.bg-kader{display:inline-flex!important;align-items:center;padding:5px 10px!important;background:transparent!important;border:1px solid #9a968e!important;color:#1a1a18!important;font:400 12px/1.4 Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;box-shadow:none!important}' +
 '.bg-kader.op-donker{border-color:rgba(244,241,233,.45)!important;color:#f4f1e9!important}' +
 /* metaregel: soort · details, thema op een eigen regel, prijs/toegang in een kader */
 '.bg-meta{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 14px}' +
@@ -1414,6 +1414,15 @@ m = /^(\d+) documentaires$/i.exec(t); if (m) return 'Dossier · ' + m[1] + ' doc
 return t;
 };
 const heroMeta = () => {
+/* prijs die Home later nog toevoegt (uit Revidd opgehaald): in hetzelfde kader zetten */
+document.querySelectorAll('#bagage-landing .hero .meta.bg-meta > .price:not(.bm-kader)').forEach(p => {
+const m = p.parentElement;
+let k = m.querySelector('.bm-kader');
+const pr = p.textContent.trim();
+if (!k) { k = document.createElement('span'); k.className = 'bm-kader'; k.textContent = pr; m.append(k); }
+else if (pr && k.textContent.indexOf(pr) !== 0) k.textContent = pr + (k.textContent ? ' · ' + k.textContent : '');
+p.remove();
+});
 document.querySelectorAll('#bagage-landing .hero .meta:not(.bg-meta)').forEach(m => {
 const kids = [...m.children];
 const thema = kids.find(k => k.classList.contains('tag'));
