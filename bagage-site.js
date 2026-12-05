@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -606,7 +606,10 @@ exStyle.textContent =
 '#bagage-nb input::placeholder{color:rgba(244,241,233,.6)}#bagage-nb button{height:32px;padding:0 12px;border:0;background:#ef6a28;color:#111;font:700 13px Arial,Helvetica,sans-serif;cursor:pointer}' +
 '@media(min-width:768px){#bagage-nb{margin-left:60px}}#bagage-nb.in-banner{margin:6px 0 0;max-width:100%}#bagage-nb button:disabled{opacity:.6}#bagage-nb small:empty{display:none}#bagage-nb small{display:block;margin-top:4px;color:rgba(244,241,233,.6);font-size:11px}#bagage-nb .nb-ok{color:#c85a0f}#bagage-nb .nb-err{color:#f4844c}' +
 'div.fixed:has(img[alt="NavLogo"]){transition:transform .3s ease}' +
-'div.fixed.bagage-kop-weg:has(img[alt="NavLogo"]){transform:translateY(-100%)!important}';
+'div.fixed.bagage-kop-weg:has(img[alt="NavLogo"]){transform:translateY(-100%)!important}' +
+/* Inloggen in de kop: zelfde oranje (#ef6a28), donkere tekst en rechte hoeken als Inschrijven / Meer informatie */
+'div.fixed:has(img[alt="NavLogo"]) .rd-btn__primary{background:#ef6a28!important;border-color:#ef6a28!important;color:#111!important;border-radius:0!important;font-weight:700!important;transition:background-color .2s ease}' +
+'div.fixed:has(img[alt="NavLogo"]) .rd-btn__primary:hover{background:#f4844c!important}';
 document.head.append(exStyle);
 const API = 'https://bagage.api1.revidd.video/partner/v1/content/fetch';
 const API_KEY = '4649e3177994e74974747df6ae98c9868791c5bcfc673faa';
@@ -658,6 +661,9 @@ const vervang = (el, txt) => {
 if (el.getAttribute('data-bagage-tekst') === txt) return;
 el.style.setProperty('--bagage-fs', getComputedStyle(el).fontSize);
 el.setAttribute('data-bagage-tekst', txt);
+/* schermlezers en de toegankelijkheidslaag lazen nog de Engelse tekst (bv. "Sign in"): label op de knop of link */
+const k = el.closest('button, a, [role="button"]');
+if (k && k.getAttribute('aria-label') !== txt) k.setAttribute('aria-label', txt);
 };
 const weg = (el, aan) => { if (aan !== el.hasAttribute('data-bagage-weg')) el.toggleAttribute('data-bagage-weg', aan); };
 /* promotiecode uit de link onthouden */
@@ -1226,8 +1232,20 @@ tl.id = 'bagage-thema-label';
 const T = '#bagage-landing .card .theme,.bagage-catalogus .card .theme';
 tl.textContent = T + '{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;width:100%!important;height:calc(2 * 1.45em)!important;min-height:0!important;margin-top:8px!important;padding:0!important;overflow:hidden!important;background:none!important;color:#8a867e!important;font-size:10.5px!important;font-weight:400!important;letter-spacing:.08em!important;line-height:1.45!important;text-transform:uppercase}' +
 '@media(min-width:821px){#bagage-landing .card:not(:has(.theme)) .title,.bagage-catalogus .card:not(:has(.theme)) .title{margin-bottom:calc(8px + 2 * 1.45 * 10.5px)!important}}' +
-'@media(max-width:820px){' + T + '{font-size:10px!important}}';
+'@media(max-width:820px){' + T + '{font-size:10px!important}}' +
+/* titels tot 3 regels voluit (niet meer afgekapt na 2); thema + prijs onderaan de kaart, zodat ze per rij op één lijn blijven */
+'#bagage-landing .card .title,.bagage-catalogus .card .title{-webkit-line-clamp:3!important;height:auto!important;min-height:calc(2 * 1.15em);line-height:1.15!important;margin-bottom:8px!important}' +
+'#bagage-landing .card .theme,.bagage-catalogus .card .theme{margin-top:auto!important}' +
+'#bagage-landing .card:not(:has(.theme)) .title,.bagage-catalogus .card:not(:has(.theme)) .title{margin-bottom:8px!important}' +
+'#bagage-landing .card:not(:has(.theme)) .price,.bagage-catalogus .card:not(:has(.theme)) .price{margin-top:auto!important}';
 document.head.append(tl);
+}
+/* Logo in de eigen footer (december 2026): groter en in de inktkleur van de site i.p.v. blauwgrijs */
+if (!document.getElementById('bagage-footlogo')) {
+const fl = document.createElement('style');
+fl.id = 'bagage-footlogo';
+fl.textContent = '.site-footer .foot-brand img,.site-footer img.foot-logo{filter:brightness(0)!important;opacity:.85;max-height:none!important;height:72px!important;width:auto!important}';
+document.head.append(fl);
 }
 /* Startpagina op gsm: Onze keuzes van de maand en Reeksen & dossiers naast elkaar, van rechts naar links vegen
    (de catalogus blijft onder elkaar). Staat ook in templates/home-zonder-nieuw.html. */
