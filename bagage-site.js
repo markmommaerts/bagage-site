@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -949,6 +949,91 @@ bezig = 1; kijk();
 check();
 addEventListener('popstate', () => setTimeout(check, 0));
 ['pushState', 'replaceState'].forEach(k => { const o = history[k]; history[k] = function () { const r = o.apply(this, arguments); setTimeout(check, 0); return r; }; });
+})();
+/* MENU OP DE STARTPAGINA (december 2026): Revidd toont aan gasten op de startpagina een kale kop (logo + Inloggen),
+   zonder menu en zonder link naar Catalogus of Prijzen & FAQ. Op andere pagina's staat het hamburgermenu wel.
+   Ontbreekt Revidds menu in de kop, dan zetten we er een eigen menu in: op breed scherm links naast het logo,
+   op gsm een hamburgerknop met uitklappaneel. De knop Inloggen opent de Nederlandstalige aanmeldpagina. */
+(() => {
+const ITEMS = [['Catalogus', '/pages/catalogus'], ['Reeksen & dossiers', '/pages/partnerkeuze'], ['Prijzen & FAQ', '/pages/prijzen-faq'], ['Over ons', '/pages/over-ons']];
+const css = document.createElement('style');
+css.id = 'bagage-gastmenu-css';
+css.textContent =
+'#bagage-gastmenu{display:flex;align-items:center;gap:28px;margin-left:40px;font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase}' +
+'#bagage-gastmenu .gm-links{display:flex;align-items:center;gap:28px}' +
+'#bagage-gastmenu .gm-links a{color:#f4f1e9;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:border-color .2s ease,color .2s ease}' +
+'#bagage-gastmenu .gm-links a:hover,#bagage-gastmenu .gm-links a:focus-visible{border-bottom-color:#ef6a28;outline:none}' +
+'#bagage-gastmenu .gm-knop{display:none;width:44px;height:44px;margin:0 8px 0 -6px;padding:10px;border:0;background:none;color:#f4f1e9;cursor:pointer}' +
+'#bagage-gastmenu .gm-knop svg{display:block;width:24px;height:24px;fill:currentColor}' +
+'#bagage-gastmenu .gm-paneel{display:none}' +
+'@media(max-width:1000px){#bagage-gastmenu{gap:20px;margin-left:28px}#bagage-gastmenu .gm-links{gap:20px}}' +
+'@media(max-width:820px){#bagage-gastmenu{order:-1;margin-left:0}#bagage-gastmenu .gm-links{display:none}#bagage-gastmenu .gm-knop{display:block}' +
+'#bagage-gastmenu.open .gm-paneel{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--gm-top,72px);z-index:60;padding:8px 0 14px;background:#f7f4ee;border-bottom:1px solid #ddd6c8;box-shadow:0 8px 24px rgba(26,26,24,.18)}' +
+'#bagage-gastmenu .gm-paneel a{display:block;padding:15px 24px;color:#1a1a18;text-decoration:none;font-size:13px;letter-spacing:.14em}' +
+'#bagage-gastmenu .gm-paneel a+a{border-top:1px solid #e6e0d4}#bagage-gastmenu .gm-paneel a:hover,#bagage-gastmenu .gm-paneel a:focus-visible{color:#b63712;outline:none}}';
+document.head.append(css);
+const taal = () => { const t = location.pathname.split('/')[1] || ''; return /^[a-z]{2}$/.test(t) && t !== 'en' ? t : 'nl'; };
+const sluit = m => { m.classList.remove('open'); const k = m.querySelector('.gm-knop'); if (k) k.setAttribute('aria-expanded', 'false'); };
+const maak = () => {
+const m = document.createElement('nav');
+m.id = 'bagage-gastmenu';
+m.setAttribute('aria-label', 'Hoofdmenu');
+const links = ITEMS.map(([t, p]) => '<a href="/' + taal() + p + '"></a>').join('');
+m.innerHTML = '<button type="button" class="gm-knop" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>' +
+'<div class="gm-links">' + links + '</div><div class="gm-paneel">' + links + '</div>';
+m.querySelectorAll('a').forEach((a, i) => { a.textContent = ITEMS[i % ITEMS.length][0]; });
+const knop = m.querySelector('.gm-knop');
+knop.addEventListener('click', e => {
+e.stopPropagation();
+const kop = m.closest('.fixed');
+if (kop) m.style.setProperty('--gm-top', Math.round(kop.getBoundingClientRect().bottom) + 'px');
+const open = !m.classList.contains('open');
+m.classList.toggle('open', open);
+knop.setAttribute('aria-expanded', String(open));
+});
+m.addEventListener('click', e => {
+const a = e.target.closest && e.target.closest('a[href]');
+if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+e.preventDefault();
+sluit(m);
+const url = a.getAttribute('href');
+if (!(window.__bagageGo && window.__bagageGo(url))) location.href = url;
+});
+return m;
+};
+document.addEventListener('click', e => { const m = document.getElementById('bagage-gastmenu'); if (m && !m.contains(e.target)) sluit(m); });
+/* Revidds link volgt bij klikken zijn eigen (Engelse) adres: zelf naar de aangepaste aanmeldpagina gaan */
+document.addEventListener('click', e => {
+const a = e.target.closest && e.target.closest('div.fixed a[href*="/signin"]');
+if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+const url = a.getAttribute('href').replace(/^\/en\//, '/' + taal() + '/');
+e.preventDefault(); e.stopPropagation();
+if (!(window.__bagageGo && window.__bagageGo(url))) location.href = url;
+}, true);
+document.addEventListener('keydown', e => { const m = document.getElementById('bagage-gastmenu'); if (m && e.key === 'Escape') sluit(m); });
+document.addEventListener('scroll', () => { const m = document.getElementById('bagage-gastmenu'); if (m && m.classList.contains('open')) sluit(m); }, { capture:true, passive:true });
+const zet = () => {
+const logo = document.querySelector('img[alt="NavLogo"]');
+const kop = logo && logo.closest('.fixed');
+const oud = document.getElementById('bagage-gastmenu');
+if (!kop) return;
+/* Inloggen in de kop: Nederlandstalige aanmeldpagina i.p.v. /en/signin */
+kop.querySelectorAll('a[href*="/signin"]').forEach(a => {
+const h = a.getAttribute('href') || '';
+if (/^\/en\/signin/.test(h)) a.setAttribute('href', h.replace(/^\/en\//, '/' + taal() + '/'));
+});
+const heeftMenu = kop.querySelector('button[aria-label="open drawer"], div.bg-nav a[href*="/pages/"]');
+if (heeftMenu || document.documentElement.classList.contains('bagage-shorts-open')) { if (oud) oud.remove(); return; }
+const logoBlok = logo.closest('[role="button"]') || logo.parentElement;
+const rij = logoBlok && logoBlok.parentElement;
+if (!rij) return;
+if (oud && oud.parentElement === rij && oud.previousElementSibling === logoBlok) return;
+const m = oud || maak();
+rij.insertBefore(m, logoBlok.nextSibling);
+};
+let gt = 0;
+new MutationObserver(() => { if (!gt) gt = setTimeout(() => { gt = 0; zet(); }, 80); }).observe(document.body, { childList: true, subtree: true });
+zet();
 })();
 const restoreGuard = () => {
 let saved = null;
