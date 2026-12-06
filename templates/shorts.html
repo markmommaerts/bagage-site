@@ -1,7 +1,7 @@
 <!-- =========================================================
      BAGAGE — Shortspagina
      Paginaadres in Revidd: …/nl/pages/shorts
-     Versie 2026-12-02b: in Chrome/Edge hls.js i.p.v. de trage eigen HLS-speler van Chrome. Versie 2026-12-02: gegevens en streamlink van de reekspagina overnemen (sneller starten). Versie 2026-11-22: sneller starten — de eerste short wordt al opgehaald terwijl de pagina
+     Versie 2026-12-06: shorts starten meteen in de hoogste kwaliteit (hls.js met startLevel = hoogste, ook op iPhone met iOS 17.1+ via ManagedMediaSource). Versie 2026-12-02b: in Chrome/Edge hls.js i.p.v. de trage eigen HLS-speler van Chrome. Versie 2026-12-02: gegevens en streamlink van de reekspagina overnemen (sneller starten). Versie 2026-11-22: sneller starten — de eerste short wordt al opgehaald terwijl de pagina
      zich opbouwt, Revidd-info wordt per short maar één keer gevraagd, de catalogus pas na de
      eerste short, de volgende short alvast klaargezet. Terug/fallback naar /nl (startpagina).
      Posters (staand 1080×1920) staan in de lijst, zodat er nooit een zwart of leeg vlak verschijnt.
@@ -320,7 +320,11 @@ const streams = {};
    of zonder MediaSource. Chrome speelt sinds eind 2026 ook zelf HLS af, maar start dan seconden trager. */
 const mseOk = (() => { try{ return !!window.MediaSource && MediaSource.isTypeSupported('video/mp4; codecs="avc1.42E01E,mp4a.40.2"'); }catch(e){ return false; } })();
 const appleHls = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || (/Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(navigator.userAgent));
-const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl') && (appleHls || !mseOk);
+/* iPhone/iPad met iOS 17.1+ (ManagedMediaSource): ook hls.js, zodat de short meteen in de hoogste kwaliteit start.
+   De eigen speler van Safari begint altijd bij de laagste kwaliteit en schakelt pas na enkele seconden op. */
+const mmsOk = (() => { try{ return !!window.ManagedMediaSource && window.ManagedMediaSource.isTypeSupported('video/mp4; codecs="avc1.42E01E,mp4a.40.2"'); }catch(e){ return false; } })();
+const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl') && (appleHls || !mseOk) && !mmsOk;
+if(mmsOk) video.disableRemotePlayback = true;
 const loadHlsJs = () => {
 if(window.Hls) return Promise.resolve(window.Hls);
 if(!hlsLoading) hlsLoading = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = HLS_JS; sc.onload = () => ok(window.Hls); sc.onerror = ko; document.head.append(sc); });
@@ -396,9 +400,10 @@ Promise.all([streamUrl(x.s.uid), nativeHls ? null : loadHlsJs()]).then(([url, Hl
 if(current !== k) return;
 if(nativeHls){ video.src = url; start(); return; }
 if(!Hls || !Hls.isSupported()) throw new Error('geen HLS');
-hls = new Hls({ capLevelToPlayerSize:true, startFragPrefetch:true });
+/* meteen in de hoogste kwaliteit beginnen (niet eerst de laagste) en niet beperken tot de grootte van het kader */
+hls = new Hls({ capLevelToPlayerSize:false, startFragPrefetch:true, abrEwmaDefaultEstimate:5000000 });
 hls.loadSource(url); hls.attachMedia(video);
-hls.on(Hls.Events.MANIFEST_PARSED, start);
+hls.on(Hls.Events.MANIFEST_PARSED, () => { try{ const hoogste = hls.levels.length - 1; if(hoogste >= 0){ hls.startLevel = hoogste; hls.nextLevel = hoogste; } }catch(e){} start(); });
 hls.on(Hls.Events.ERROR, (e, d) => { if(d.fatal){ hls.destroy(); hls = null; fallback(); } });
 }).catch(fallback);
 }
