@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -1064,6 +1064,29 @@ new MutationObserver(() => { if (!gt) gt = setTimeout(() => { gt = 0; zet(); }, 
 addEventListener('popstate', zet);
 zet();
 })();
+/* GSM LIGGEND (december 2026): gedraaid werkte het scrollen moeizaam tot niet. Op een gsm in liggende stand vragen we
+   rustig om het toestel rechtop te houden. Video's die schermvullend spelen (Revidd-speler, volledig scherm) blijven
+   liggend gewoon werken: daar staat het bericht niet. */
+(() => {
+if (document.getElementById('bagage-draai')) return;
+const d = document.createElement('div');
+d.id = 'bagage-draai';
+d.setAttribute('role', 'alert');
+d.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="32" rx="3" fill="none" stroke="#f4f1e9" stroke-width="2"/><path d="M38 30a14 14 0 0 1-12 12" fill="none" stroke="#ef6a28" stroke-width="2"/><path d="M26 38l0 4.5 4 .5" fill="none" stroke="#ef6a28" stroke-width="2"/></svg><p>Draai je toestel rechtop</p><span>Bagage is gemaakt om verticaal te gebruiken op je gsm.</span></div>';
+const c = document.createElement('style');
+c.textContent = '#bagage-draai{display:none}' +
+'@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){html:not(:has(video[src],video source)):not(.bagage-video-vol) #bagage-draai{display:flex;position:fixed;inset:0;z-index:2147483600;align-items:center;justify-content:center;background:#090c0d;color:#f4f1e9;text-align:center;font-family:Arial,Helvetica,sans-serif}' +
+'html:not(:has(video[src],video source)):not(.bagage-video-vol) body{overflow:hidden!important}}' +
+'#bagage-draai svg{display:block;width:56px;height:56px;margin:0 auto 14px}#bagage-draai p{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}#bagage-draai span{font-size:14px;color:#c8c6c0}';
+document.head.append(c);
+const zet = () => { if (document.body && !d.isConnected) document.body.append(d); };
+zet();
+document.addEventListener('DOMContentLoaded', zet);
+new MutationObserver(zet).observe(document.documentElement, { childList: true });
+/* volledig scherm (bv. een video): geen bericht */
+document.addEventListener('fullscreenchange', () => document.documentElement.classList.toggle('bagage-video-vol', !!document.fullscreenElement));
+document.addEventListener('webkitfullscreenchange', () => document.documentElement.classList.toggle('bagage-video-vol', !!document.webkitFullscreenElement));
+})();
 const restoreGuard = () => {
 let saved = null;
 try { saved = JSON.parse(sessionStorage.getItem('bagageHomeScroll') || 'null'); } catch (e) {}
@@ -1500,13 +1523,40 @@ fl.id = 'bagage-footlogo';
 fl.textContent = '.site-footer .foot-brand img,.site-footer img.foot-logo{filter:brightness(0)!important;opacity:.85;max-height:none!important;height:72px!important;width:auto!important}';
 document.head.append(fl);
 }
-/* Startpagina op gsm: Onze keuzes van de maand en Reeksen & dossiers naast elkaar, van rechts naar links vegen
-   (de catalogus blijft onder elkaar). Staat ook in templates/home-zonder-nieuw.html. */
-if (document.getElementById('bagage-landing') && !document.getElementById('bagage-home-vegen')) {
+/* Gsm (december 2026): geen zijwaarts vegen meer. Zijwaarts scrollen werkte eerder remmend: op gsm scrol je alleen naar beneden.
+   - Onze keuzes van de maand: raster van 2 kolommen
+   - Reeksen & dossiers: kaarten onder elkaar
+   - Shorts: de eerste 4 in 2 kolommen, met eronder "Alle shorts bekijken" (opent de schermvullende Shorts-pagina)
+   - Catalogus: per thema de eerste 4 titels in 2 kolommen; "Alles bekijken (n)" toont de rest */
+if ((document.getElementById('bagage-landing') || document.querySelector('.bagage-catalogus')) && !document.getElementById('bagage-home-vegen')) {
 const hs = document.createElement('style');
 hs.id = 'bagage-home-vegen';
-hs.textContent = '#bagage-landing .partner-visual img{position:absolute;inset:0}@media(max-width:820px){#bagage-landing #selectie .posters,#bagage-landing .partner-row{grid-template-columns:none;grid-auto-flow:column;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-16px;padding-right:16px}#bagage-landing #selectie .posters{grid-auto-columns:66%}#bagage-landing .partner-row{grid-auto-columns:82%}#bagage-landing #selectie .posters::-webkit-scrollbar,#bagage-landing .partner-row::-webkit-scrollbar{display:none}#bagage-landing #selectie .card,#bagage-landing .partner-card{scroll-snap-align:start}#bagage-landing #selectie .mobile-desc{display:block;overflow:visible}}';
+hs.textContent = '#bagage-landing .partner-visual img{position:absolute;inset:0}' +
+'@media(max-width:820px){' +
+'#bagage-landing #selectie .posters{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;overflow:visible!important;gap:36px 14px!important;margin-right:0!important;padding-right:0!important}' +
+'#bagage-landing .partner-row{grid-template-columns:1fr!important;grid-auto-flow:row!important;overflow:visible!important;gap:40px!important;margin-right:0!important;padding-right:0!important}' +
+'#bagage-landing .shorts-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;gap:14px!important;scroll-snap-type:none!important}' +
+'#bagage-landing .shorts-track>.short:nth-child(n+5){display:none!important}' +
+'#bagage-landing #shorts .shorts-nav{display:none!important}' +
+'#bagage-landing #shorts .bg-alle-shorts{display:inline-flex}' +
+'.bagage-catalogus .row-track{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;gap:36px 14px!important;scroll-snap-type:none!important}' +
+'.bagage-catalogus .row-track>.card:nth-child(n+5){display:none!important}' +
+'.bagage-catalogus .row-nav{display:none!important}' +
+'}' +
+'#bagage-landing #shorts .bg-alle-shorts{display:none;margin-top:26px;align-items:center;gap:8px;padding-bottom:4px;border-bottom:2px solid #ef6a28;color:var(--ink,#1a1a18);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}';
 document.head.append(hs);
+const alleShorts = () => {
+const tr = document.querySelector('#bagage-landing .shorts-track');
+if (!tr || tr.parentElement.querySelector('.bg-alle-shorts')) return;
+const a = document.createElement('a');
+a.className = 'bg-alle-shorts';
+a.href = '/' + ((top.location.pathname.split('/')[1] || '').match(/^[a-z]{2}$/) ? top.location.pathname.split('/')[1] : 'nl') + '/pages/shorts';
+a.target = '_top';
+a.innerHTML = 'Alle shorts bekijken <span aria-hidden="true">→</span>';
+tr.after(a);
+};
+alleShorts();
+setTimeout(alleShorts, 2000);
 }
 /* Shorts opwarmen (zie __bagageWarmShorts) */
 const isShortsLink = a => a && /\/pages\/shorts(\/|\?|$)/.test(a.getAttribute('href') || '');
