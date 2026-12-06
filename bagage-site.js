@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-06d (shorts op gsm: streamlink en eerste seconden vooraf ophalen), 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -510,9 +510,41 @@ window.__bagageGo = (url, replace) => (!replace && openLaag(url)) || goOrig(url,
 }
 /* Shorts sneller starten: verbindingen met Revidd en het videonetwerk alvast openen en hls.js (Android, desktop)
    in de cache zetten zodra een link naar de Shorts-pagina in beeld komt of aangeraakt wordt. */
+/* De eerste keer start een short trager: het videonetwerk heeft hem dan nog niet dichtbij klaarstaan, en elke short
+   vraagt eerst twee keer iets aan Revidd. Daarom op de startpagina (gsm) meteen de streamlink en de eerste seconden
+   (beste kwaliteit) van de eerste shorts ophalen. De Shorts-laag neemt de streamlinks over via __bagageShortsVooraf
+   (zelfde manier als vanaf een reekspagina) en speelt de eerste seconden uit de cache. */
+const warmShortsVooraf = html => {
+if (window.__bagageVoorafWarm || innerWidth > 820 || !/^\/[a-z]{2}\/?$/.test(location.pathname)) return;
+window.__bagageVoorafWarm = 1;
+const uids = [...new Set([...String(html).matchAll(/uid:'(\d+)'/g)].map(m => m[1]))].slice(0, 5);
+const vooraf = window.__bagageShortsVooraf = window.__bagageShortsVooraf || {};
+uids.reduce((keten, uid) => keten.then(() => {
+let x = vooraf[uid];
+if (!x || Date.now() - (x.tijd || 0) > 25 * 60 * 1000) {
+const info = fetch('https://api.revidd.com/media/v1/org/public/video/' + encodeURIComponent(uid)).then(r => { if (!r.ok) throw new Error('info'); return r.json(); });
+x = vooraf[uid] = { info, tijd: Date.now() };
+x.info.catch(() => {});
+}
+if (!x.url) { x.url = x.info.then(j => fetch(j.deliveryUrl)).then(r => r.text()).then(t => JSON.parse(atob(t)).url); x.url.catch(() => { delete x.url; }); }
+return x.url.then(url => fetch(url).then(r => r.text()).then(master => {
+const basis = url.replace(/[^/]*$/, '').replace(/\?.*$/, '');
+let best = null, bw = -1;
+master.replace(/#EXT-X-STREAM-INF:([^\n]*)\n([^\n#]+)/g, (m, attr, uri) => { const b = +((/BANDWIDTH=(\d+)/.exec(attr) || [])[1] || 0); if (b > bw) { bw = b; best = uri.trim(); } return m; });
+const audio = (/TYPE=AUDIO[^\n]*URI="([^"]+)"/.exec(master) || [])[1];
+const vooraan = lijst => Promise.all(lijst.filter(Boolean).map(pl => fetch(basis + pl).then(r => r.text()).then(t => {
+const map = (/#EXT-X-MAP:URI="([^"]+)"/.exec(t) || [])[1];
+const eerste = (t.match(/^[^#\s][^\n]*$/m) || [])[0];
+const dir = (basis + pl).replace(/[^/]*$/, '');
+return Promise.all([map, eerste].filter(Boolean).map(f => fetch(dir + f.trim()).then(r => r.arrayBuffer())));
+})));
+return vooraan([best, audio]);
+}));
+}).catch(() => {}), Promise.resolve());
+};
 window.__bagageWarmShorts = () => {
 if (window.__bagageWarm) return; window.__bagageWarm = 1;
-try { haalShorts().catch(() => {}); } catch (e) { /* later */ }
+try { haalShorts().then(html => warmShortsVooraf(html)).catch(() => {}); } catch (e) { /* later */ }
 const add = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; if (rel === 'preconnect') l.crossOrigin = 'anonymous'; document.head.append(l); };
 ['https://api.revidd.com', 'https://bagage.api1.revidd.video', 'https://1612954996.rsc.cdn77.org', 'https://1577787583.rsc.cdn77.org'].forEach(h => add('preconnect', h));
 const v = document.createElement('video');
