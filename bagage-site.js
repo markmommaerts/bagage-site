@@ -1270,7 +1270,7 @@ if (document.getElementById('bagage-landing') && !document.getElementById('bagag
 const hu = document.createElement('style');
 hu.id = 'bagage-home-uitleg';
 hu.textContent = '#bagage-landing .partner-card .partner-inhoud{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:10px 0 0;color:var(--ink-soft,#55534f);font-size:15px;line-height:1.5}' +
-'#bagage-landing .manifest a.cta-line{display:flex;width:max-content}#bagage-landing .manifest a.cta-line+a.cta-line{margin-top:16px}' +
+'#bagage-landing .manifest .bg-manifest-links{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 40px;max-width:640px}' +
 '#bagage-landing #shorts .head p.shorts-uitleg{max-width:560px;margin:12px 0 0;color:var(--ink-soft,#55534f);font-size:16px;line-height:1.5}';
 document.head.append(hu);
 const SHORTS_UITLEG = 'Een voorsmaakje van onze documentaires, in minder dan een minuut. Smaakt het naar meer? Bij elke short vind je de link naar de volledige documentaire.';
@@ -1296,6 +1296,11 @@ pr.href = new URL(over.getAttribute('href'), location.href).href.replace(/\/page
 pr.target = over.target || '_top';
 pr.innerHTML = 'Onze prijzen <span aria-hidden="true">→</span>';
 over.after(pr);
+}
+/* beide links naast elkaar: Over Bagage links, Onze prijzen rechts (onder de tekst) */
+if (over && !over.parentElement.classList.contains('bg-manifest-links')) {
+const pr2 = over.parentElement.querySelector('a[href*="/pages/prijzen-faq"]');
+if (pr2) { const rij = document.createElement('div'); rij.className = 'bg-manifest-links'; over.before(rij); rij.append(over, pr2); }
 }
 const h = document.querySelector('#bagage-landing #shorts .head h2');
 if (h && !h.parentElement.querySelector('.shorts-uitleg')) {
