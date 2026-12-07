@@ -1206,7 +1206,7 @@ s.textContent = VROEG;
 let tot = 0;
 const loop = () => { zet(); if (performance.now() < tot) requestAnimationFrame(loop); };
 const start = () => { const bezig = performance.now() < tot; tot = performance.now() + 4000; if (!bezig) requestAnimationFrame(loop); };
-new MutationObserver(start).observe(document.documentElement, { childList: true, subtree: true });
+new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.tagName === 'IFRAME' || (n.querySelector && n.querySelector('iframe')))))) start(); }).observe(document.documentElement, { childList: true, subtree: true });
 ['pushState', 'replaceState'].forEach(k => { const o = history[k]; history[k] = function () { const r = o.apply(this, arguments); start(); return r; }; });
 addEventListener('popstate', start);
 start();
