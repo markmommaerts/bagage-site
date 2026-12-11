@@ -15,6 +15,7 @@
        → elke klik gaat naar het seizoen
      - links met data-link="seizoen" naar het seizoen laten wijzen (huurknop, eerste videoblok, balk onder de afleveringen)
      - prijs in de huurknop uit het prijsveld in Revidd: "Huur 11,99 € · 1 maand · of 3 credits"
+       (sinds december 2026 staat ALLES_GRATIS aan: dan "Bekijk gratis", zonder prijs, credits of prijsvoordeel)
      - prijsvoordeel: "Huur het dossier en bespaar 3,97 €" (losse prijzen samen min de prijs van het seizoen)
      - Kijk zoals je wil: tabbladen volledige reeks (data-seizoen), korte versies (data-kort, leeg = binnenkort) en shorts
      - Achtergrond (Ghost-artikels met de media-UID van een aflevering als tag)
@@ -34,6 +35,10 @@
   const SIGNUP = 'https://bagage.ghost.io/#/portal/signup';
   const CDN = 'https://1577787583.rsc.cdn77.org/';
   const CREDIT = 3.99;                                  // 1 credit = prijs van één documentaire
+  /* December 2026: alle titels op Bagage zijn gratis, na een gratis registratie. Zolang dit true is, tonen
+     alle reeks-, dossier- en partnerpagina's "Bekijk gratis" en geen prijzen, credits of prijsvoordeel,
+     ook als er in Revidd nog een prijs ingevuld staat. Zet op false om terug te keren naar verhuur. */
+  const ALLES_GRATIS = true;
 
   const cfg = root.dataset;
   const isDossier = cfg.soort === 'dossier';
@@ -315,7 +320,7 @@
   };
   /* seoSlug zonder map (movies/ of seasons/): zelf aanvullen */
   const urlVan = item => STORE + ((item.seoSlug || '').includes('/') ? '' : (item.episodes ? 'seasons/' : 'movies/')) + item.seoSlug + '-' + item.id;
-  const isGratis = eps => eps.length > 0 && eps.every(e => e.isFree && !prijs(e));
+  const isGratis = eps => eps.length > 0 && (ALLES_GRATIS || eps.every(e => e.isFree && !prijs(e)));
 
   /* Korte inhoud bij hover: tekst naast het beeld (rechts, of links als er geen plaats is),
      de andere titels vervagen. Op aanraakschermen staat de tekst gewoon onder het beeld. */
@@ -419,6 +424,13 @@
     if (gratis) {
       root.querySelectorAll('.rent-btn[data-link="seizoen"] > span').forEach(s => { s.textContent = 'Bekijk gratis'; });
       root.querySelectorAll('.rent-btn[data-link="seizoen"] > small').forEach(s => { s.hidden = true; });
+      /* vaste teksten in de geplakte pagina: geen huur, wel gratis na registratie */
+      const metKort = !isDocu && (kortSeizoen || kortLos.length || root.querySelector('#pan-kort'));
+      root.querySelectorAll('.access-copy').forEach(c => { c.textContent = 'Gratis, na een gratis registratie' + (metKort ? ', inclusief de korte versies' : '') + '. Geen abonnement.'; });
+      root.querySelectorAll('.access-band .visually-hidden').forEach(c => { if (/huurprijs/i.test(c.textContent)) c.textContent = 'Gratis te bekijken:'; });
+      root.querySelectorAll('.access-saving').forEach(c => { c.hidden = true; });
+      root.querySelectorAll('.access-los').forEach(c => c.remove());
+      root.querySelectorAll('.set-soon').forEach(c => { c.textContent = c.textContent.replace(/Inbegrepen in de prijs van (de reeks|het dossier)\./i, 'Ook gratis te bekijken.'); });
     } else if (p) {
       root.querySelectorAll('.rent-btn[data-link="seizoen"] > span').forEach(s => {
         s.textContent = 'Huur ' + euro(p.price) + (p.duur ? ' · ' + p.duur : '') + ' · of ' + credits(p.price);
