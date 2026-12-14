@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-14e (kader meteen op de hoogte van het vorige bezoek: geen haperen bij meteen scrollen na het laden), 2026-12-14d (vlotter scrollen meteen na een paginawissel: minder meten per scrollbeweging), 2026-12-14c (van een lichte pagina naar een donkere: volledig laden, geen donker menu-icoontje meer), 2026-12-14b (menulade op lichte pagina's weer zwart), 2026-12-14 (snelle paginawissel: links tussen eigen pagina's laden niet meer de hele site opnieuw), 2026-12-11b (alles gratis: prijslabels op Home en catalogus worden "Gratis"), 2026-12-11 (Prijzen & FAQ wordt Gratis kijken & FAQ, /pages/gratis-kijken-faq), 2026-12-07d (hero: geen flits van de oude metaregel, meer regelafstand titel), 2026-12-07c (geen flits van een tweede prijsvak in de hero), 2026-12-07b (kaartfoto's 1 % groter tegen randjes in de bronfoto), 2026-12-07 (onderlijn titels ook op de laatste regel zichtbaar), 2026-12-06e (geen zwarte flits bij wissel naar lichte pagina's), 2026-12-06d (shorts op gsm: streamlink en eerste seconden vooraf ophalen), 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-14f (haperen bovenaan: aanraking in het kader stopt Revidds 'terug naar boven'), 2026-12-14e (kader meteen op de hoogte van het vorige bezoek: geen haperen bij meteen scrollen na het laden), 2026-12-14d (vlotter scrollen meteen na een paginawissel: minder meten per scrollbeweging), 2026-12-14c (van een lichte pagina naar een donkere: volledig laden, geen donker menu-icoontje meer), 2026-12-14b (menulade op lichte pagina's weer zwart), 2026-12-14 (snelle paginawissel: links tussen eigen pagina's laden niet meer de hele site opnieuw), 2026-12-11b (alles gratis: prijslabels op Home en catalogus worden "Gratis"), 2026-12-11 (Prijzen & FAQ wordt Gratis kijken & FAQ, /pages/gratis-kijken-faq), 2026-12-07d (hero: geen flits van de oude metaregel, meer regelafstand titel), 2026-12-07c (geen flits van een tweede prijsvak in de hero), 2026-12-07b (kaartfoto's 1 % groter tegen randjes in de bronfoto), 2026-12-07 (onderlijn titels ook op de laatste regel zichtbaar), 2026-12-06e (geen zwarte flits bij wissel naar lichte pagina's), 2026-12-06d (shorts op gsm: streamlink en eerste seconden vooraf ophalen), 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -1260,9 +1260,19 @@ let h = 0;
 try { h = +localStorage.getItem('bagageKaderH:' + location.pathname.replace(/\/+$/, '') + ':' + Math.round(innerWidth / 20) * 20) || 0; } catch (e) { /* geen opslag */ }
 if (h > 0) f.style.setProperty('min-height', h + 'px', 'important');
 };
+/* aanraking in een nieuw kader ook aan dit venster melden (zie HAPEREN BOVENAAN BIJ METEEN SCROLLEN) */
+const meldAan = f => {
+const d = f.contentDocument;
+if (!d || d.__bagageMeld) return;
+d.__bagageMeld = 1;
+const t0 = Date.now();
+const meld = () => { if (Date.now() - t0 < 6000) dispatchEvent(new WheelEvent('wheel', { deltaX: 0, deltaY: 0 })); };
+['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(ev => d.addEventListener(ev, meld, { capture: true, passive: true }));
+};
 const zet = () => {
 document.querySelectorAll('iframe').forEach(f => {
 try { voorlopig(f); } catch (e) { /* oud */ }
+try { meldAan(f); } catch (e) { /* ander domein */ }
 try {
 const d = f.contentDocument;
 if (!d || !d.documentElement || d.getElementById('bagage-vroeg')) return;
@@ -1816,6 +1826,24 @@ let wacht = false;
 const plan = () => { if (wacht) return; wacht = true; requestAnimationFrame(() => { wacht = false; zet(); }); };
 zet();
 if (document.body) new MutationObserver(plan).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+/* =========================================================
+   HAPEREN BOVENAAN BIJ METEEN SCROLLEN (december 2026)
+   Revidd zet na het laden van een pagina 1,5 s lang elke 80 ms de pagina terug naar boven, tenzij het bovenste venster
+   een aanraking, muiswiel, klik of toets ziet. Op onze eigen pagina's raak je het kader aan; dat ziet het bovenste
+   venster niet, dus Revidd bleef de pagina terugtrekken terwijl je al scrolde. Daarom geven we de eerste seconden een
+   onschuldig signaal (muiswiel zonder beweging) door aan het bovenste venster: Revidd stopt dan meteen.
+   ========================================================= */
+(() => {
+  let top;
+  try { top = window.top; if (top === window || !top.document) return; } catch (e) { return; }
+  const t0 = Date.now();
+  const meld = () => {
+    if (Date.now() - t0 > 6000) return;
+    try { top.dispatchEvent(new top.WheelEvent('wheel', { deltaX: 0, deltaY: 0 })); } catch (e) { /* oud */ }
+  };
+  ['touchstart', 'pointerdown', 'wheel'].forEach(ev => document.addEventListener(ev, meld, { capture: true, passive: true }));
+  document.addEventListener('keydown', meld, true);
 })();
 /* =========================================================
    SNELLE PAGINAWISSEL (december 2026)
