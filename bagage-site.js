@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-14d (vlotter scrollen meteen na een paginawissel: minder meten per scrollbeweging), 2026-12-14c (van een lichte pagina naar een donkere: volledig laden, geen donker menu-icoontje meer), 2026-12-14b (menulade op lichte pagina's weer zwart), 2026-12-14 (snelle paginawissel: links tussen eigen pagina's laden niet meer de hele site opnieuw), 2026-12-11b (alles gratis: prijslabels op Home en catalogus worden "Gratis"), 2026-12-11 (Prijzen & FAQ wordt Gratis kijken & FAQ, /pages/gratis-kijken-faq), 2026-12-07d (hero: geen flits van de oude metaregel, meer regelafstand titel), 2026-12-07c (geen flits van een tweede prijsvak in de hero), 2026-12-07b (kaartfoto's 1 % groter tegen randjes in de bronfoto), 2026-12-07 (onderlijn titels ook op de laatste regel zichtbaar), 2026-12-06e (geen zwarte flits bij wissel naar lichte pagina's), 2026-12-06d (shorts op gsm: streamlink en eerste seconden vooraf ophalen), 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-14e (kader meteen op de hoogte van het vorige bezoek: geen haperen bij meteen scrollen na het laden), 2026-12-14d (vlotter scrollen meteen na een paginawissel: minder meten per scrollbeweging), 2026-12-14c (van een lichte pagina naar een donkere: volledig laden, geen donker menu-icoontje meer), 2026-12-14b (menulade op lichte pagina's weer zwart), 2026-12-14 (snelle paginawissel: links tussen eigen pagina's laden niet meer de hele site opnieuw), 2026-12-11b (alles gratis: prijslabels op Home en catalogus worden "Gratis"), 2026-12-11 (Prijzen & FAQ wordt Gratis kijken & FAQ, /pages/gratis-kijken-faq), 2026-12-07d (hero: geen flits van de oude metaregel, meer regelafstand titel), 2026-12-07c (geen flits van een tweede prijsvak in de hero), 2026-12-07b (kaartfoto's 1 % groter tegen randjes in de bronfoto), 2026-12-07 (onderlijn titels ook op de laatste regel zichtbaar), 2026-12-06e (geen zwarte flits bij wissel naar lichte pagina's), 2026-12-06d (shorts op gsm: streamlink en eerste seconden vooraf ophalen), 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -159,6 +159,22 @@
     el.style.setProperty('overflow', 'hidden', 'important');
   });
   document.body.style.setProperty('margin', '0', 'important');
+  /* MEETEEN DE JUISTE HOOGTE (december 2026). Het kader begint één scherm hoog en groeit pas in stappen tot de echte
+     hoogte terwijl de pagina opbouwt. Scrollde je op de gsm meteen na het laden, dan botste je op dat tijdelijke einde
+     of stopte de veegbeweging bij elke hoogtewijziging (haperen bovenaan). Daarom onthouden we de hoogte van het vorige
+     bezoek (per pagina en schermbreedte) en houden we het kader de eerste 4 s minstens zo hoog. */
+  const HKEY = 'bagageKaderH:' + host.location.pathname.replace(/\/+$/, '') + ':' + Math.round(host.innerWidth / 20) * 20;
+  const hStore = (() => { try { return host.localStorage; } catch (e) { return null; } })();
+  let vorigeH = 0;
+  try { vorigeH = +(hStore && hStore.getItem(HKEY)) || 0; } catch (e) { /* geen opslag */ }
+  if (vorigeH > 0 && !window.__bagageMinH) {
+    window.__bagageMinH = vorigeH;
+    setTimeout(() => { if (window.__bagageMinH === vorigeH) { window.__bagageMinH = 0; queueFit(); } }, 4000);
+  }
+  const bewaarH = () => {
+    const h = Math.ceil(document.body.getBoundingClientRect().height);
+    try { if (h > 200 && hStore) hStore.setItem(HKEY, String(h)); } catch (e) { /* geen opslag */ }
+  };
   let fitFrame = 0;
   const fit = () => {
     if (!frame.isConnected) return;
@@ -182,6 +198,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
   document.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', queueFit, { once: true }); });
   [100, 500, 1500, 3000, 6000].forEach(t => setTimeout(queueFit, t));
+  [4500, 8000].forEach(t => setTimeout(bewaarH, t));
+  window.addEventListener('pagehide', bewaarH);
   window.addEventListener('pagehide', () => {
     ro.disconnect();
     if (wrapMo) wrapMo.disconnect();
@@ -1234,8 +1252,17 @@ addEventListener('popstate', () => { const naar = location.pathname; if (hard(na
 const VROEG = '#bagage-landing .hero .meta:not(.bg-meta){visibility:hidden;animation:bagageVroegToon 0s linear 1.5s forwards}' +
 '@keyframes bagageVroegToon{to{visibility:visible}}' +
 '#bagage-landing .hero-title{line-height:1.04!important}';
+/* kader van een eigen pagina meteen op de hoogte van het vorige bezoek (zie MEETEEN DE JUISTE HOOGTE) */
+const voorlopig = f => {
+if (f.dataset.bagageVoorlopig || !f.matches('div.max-w-screen-lg > iframe.w-full.block')) return;
+f.dataset.bagageVoorlopig = '1';
+let h = 0;
+try { h = +localStorage.getItem('bagageKaderH:' + location.pathname.replace(/\/+$/, '') + ':' + Math.round(innerWidth / 20) * 20) || 0; } catch (e) { /* geen opslag */ }
+if (h > 0) f.style.setProperty('min-height', h + 'px', 'important');
+};
 const zet = () => {
 document.querySelectorAll('iframe').forEach(f => {
+try { voorlopig(f); } catch (e) { /* oud */ }
 try {
 const d = f.contentDocument;
 if (!d || !d.documentElement || d.getElementById('bagage-vroeg')) return;
