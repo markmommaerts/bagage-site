@@ -123,19 +123,15 @@
     window.addEventListener('load', measure);
     view.addEventListener('resize', measure);
     setTimeout(measure, 1500);
-    /* hooguit één keer per beeld, met de kop onthouden: vlotter scrollen meteen na een paginawissel (december 2026) */
-    let kop = null, solidRaf = 0;
     const solid = () => {
-      solidRaf = 0;
-      if (!kop || !kop.isConnected) { const logo = host.querySelector('img[alt="NavLogo"]'); kop = logo && logo.closest('.fixed'); }
-      const header = kop;
+      const logo = host.querySelector('img[alt="NavLogo"]');
+      const header = logo && logo.closest('.fixed');
       if (!header) return;
       header.classList.add('bagage-head');
       header.classList.toggle('bagage-head-solid', window.scrollY > 10 || view.scrollY > 10);
     };
-    const solidOpBeeld = () => { if (!solidRaf) solidRaf = requestAnimationFrame(solid); };
-    window.addEventListener('scroll', solidOpBeeld, { passive:true });
-    view.addEventListener('scroll', solidOpBeeld, { passive:true });
+    window.addEventListener('scroll', solid, { passive:true });
+    view.addEventListener('scroll', solid, { passive:true });
     setTimeout(solid, 1500);
   })();
 
