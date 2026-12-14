@@ -4,7 +4,7 @@
    <script src="https://ADRES/bagage-site.js"></script>
    Een wijziging hier geldt meteen voor alle pagina's.
    Inhoud: 1. kader op maat (hoogte, scrollen, kop)  2. site-fix (logo, menu, zoeken, navigatie)
-   Versie: 2026-12-14c (van een lichte pagina naar een donkere: volledig laden, geen donker menu-icoontje meer), 2026-12-14b (menulade op lichte pagina's weer zwart), 2026-12-14 (snelle paginawissel: links tussen eigen pagina's laden niet meer de hele site opnieuw), 2026-12-11b (alles gratis: prijslabels op Home en catalogus worden "Gratis"), 2026-12-11 (Prijzen & FAQ wordt Gratis kijken & FAQ, /pages/gratis-kijken-faq), 2026-12-07d (hero: geen flits van de oude metaregel, meer regelafstand titel), 2026-12-07c (geen flits van een tweede prijsvak in de hero), 2026-12-07b (kaartfoto's 1 % groter tegen randjes in de bronfoto), 2026-12-07 (onderlijn titels ook op de laatste regel zichtbaar), 2026-12-06e (geen zwarte flits bij wissel naar lichte pagina's), 2026-12-06d (shorts op gsm: streamlink en eerste seconden vooraf ophalen), 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
+   Versie: 2026-12-14d (vlotter scrollen meteen na een paginawissel: minder meten per scrollbeweging), 2026-12-14c (van een lichte pagina naar een donkere: volledig laden, geen donker menu-icoontje meer), 2026-12-14b (menulade op lichte pagina's weer zwart), 2026-12-14 (snelle paginawissel: links tussen eigen pagina's laden niet meer de hele site opnieuw), 2026-12-11b (alles gratis: prijslabels op Home en catalogus worden "Gratis"), 2026-12-11 (Prijzen & FAQ wordt Gratis kijken & FAQ, /pages/gratis-kijken-faq), 2026-12-07d (hero: geen flits van de oude metaregel, meer regelafstand titel), 2026-12-07c (geen flits van een tweede prijsvak in de hero), 2026-12-07b (kaartfoto's 1 % groter tegen randjes in de bronfoto), 2026-12-07 (onderlijn titels ook op de laatste regel zichtbaar), 2026-12-06e (geen zwarte flits bij wissel naar lichte pagina's), 2026-12-06d (shorts op gsm: streamlink en eerste seconden vooraf ophalen), 2026-12-06c (gsm: shorts als laag over de startpagina, terug zonder herladen), 2026-12-06b (gsm: geen zijwaarts vegen, vraag om rechtop te draaien), 2026-12-06 (Home: link Onze prijzen onder Over Bagage), 2026-12-05i (één systeem voor labels en blokken: soort/thema/kader/partner), 2026-12-05h (startpaginamenu alleen op Home: voorkomt Revidd-foutpagina op breed scherm), 2026-12-05g (één oranje: geen donker oranje/rood meer, labels grijs met oranje streepje), 2026-12-05f (Home: inhoud bij Reeksen & dossiers, uitleg bij Shorts), 2026-12-05e (startpaginamenu: aanwijzen/actief en lade zoals Revidd; catalogus zonder thema's; prijs dicht onder titel), 2026-12-05d (één menu: startpagina in Revidd-opmaak, thema dicht onder de titel), 2026-12-05c (titels tot 3 regels, footerlogo, oranje Inloggen, Nederlandse labels voor schermlezers), 2026-12-05b (thema's op kaarten als rustig grijs label i.p.v. gele balk), 2026-12-05 (menu op de startpagina voor gasten, Inloggen → /nl/signin), 2026-12-04d (footer: geen onzichtbare dubbele links meer), 2026-12-04c (Kijklijst verborgen voor gasten), 2026-12-04b (Kijklijst: gast → Inloggen), 2026-12-04 (terugknop tussen eigen pagina's toont weer de juiste pagina; geen terugsprong naar een oude bewaarde plek), 2026-12-02e (terugkeer: geen gespring meer tussen bewaarde plek en bovenaan), 2026-12-02d (titel van een reeks van buitenaf → reekspagina), 2026-12-02c (test: gratis kijken zonder account, Neruda), 2026-12-02b (nieuwsbrief: onthouden + neutrale melding), 2026-12-02 (Inschrijven-links naar Ghost vervangen door e-mailveld), 2026-11-26d (nieuwsbrief zonder uitleg-regel), 2026-11-26c (nieuwsbriefblok compacter), 2026-11-26b (link naar volledige versie op korte versies), 2026-11-26 (tab Korte versies via tag KORT: <id>), 2026-11-25j (?tab= opnieuw kiezen na laden), 2026-11-25i (tab Gerelateerd niet meer per ongeluk verborgen), 2026-11-25h (?tab=duiding opent de tab Duiding), 2026-11-25g (inhoudsiconen rechts van leeftijd), 2026-11-25f (Sign in/Sign up vertaald), 2026-11-25e (nieuwsbrief: e-mail ingevuld als je ingelogd bent), 2026-11-25d (nieuwsbrief in banner onder Delen vanaf 768 px), 2026-11-25c (nieuwsbrief-uitnodiging onder Huren), 2026-11-25b (prijs bij Huren, Duiding verbergen, vertalingen, promotiecode uit link, kop weg bij scrollen), 2026-11-25 (startpagina = /nl), 2026-11-22f (beelden vol op gsm, home gsm: keuzes en reeksen vegen, uitklapmenu overal licht, vegen op iPad liggend, startpagina = /nl/pages/home, eigen onderbalk weg, shorts sneller opwarmen, zwart scherm bij openen shorts)
    ========================================================= */
 /* =========================================================
    SLOGAN (november 2026): "Blijf lezen. Blijf kijken. Blijf vragen."
@@ -192,19 +192,31 @@
 
   /* Het blok waarin de Revidd-pagina scrolt (of het venster zelf).
      Revidd zet dat blok soms op overflow:hidden; via het script scrollt het dan toch. */
-  const scroller = () => {
+  /* Zoeken kost veel (stijl en hoogte van elk bovenliggend blok) en dwingt de browser tijdens het opbouwen van de
+     pagina telkens alles opnieuw te berekenen: bij scrollen in de eerste seconde gaf dat schokken. Daarom onthouden
+     we het resultaat en zoeken we hooguit om de 400 ms opnieuw (december 2026). */
+  let scCache, scTijd = -1e9;
+  const zoekScroller = () => {
     for (let el = frame.parentElement; el && el !== hdoc.body; el = el.parentElement) {
       const oy = host.getComputedStyle(el).overflowY;
       if (oy !== 'visible' && oy !== 'clip' && el.scrollHeight > el.clientHeight + 1) return el;
     }
     return null;
   };
+  const scroller = () => {
+    const nu = performance.now();
+    if (nu - scTijd > 400 || (scCache && !scCache.isConnected)) { scCache = zoekScroller(); scTijd = nu; }
+    return scCache;
+  };
   const target = () => scroller() || hdoc.scrollingElement || hdoc.documentElement;
   const scrollPos = () => target().scrollTop;
   const viewHeight = () => { const s = scroller(); return s ? s.clientHeight : host.innerHeight; };
+  let kopCache = null;
   const header = () => {
+    if (kopCache && kopCache.isConnected) return kopCache;
     const logo = hdoc.querySelector('img[alt="NavLogo"]');
-    return logo && logo.closest('.fixed');
+    kopCache = logo && logo.closest('.fixed');
+    return kopCache;
   };
   const headerBottom = () => { const h = header(); return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; };
   window.bagageHeaderBottom = headerBottom;
@@ -335,12 +347,13 @@
     h.classList.add('bagage-head');
     h.classList.toggle('bagage-head-solid', scrollPos() > 10);
   };
-  let bound = null;
+  let bound = null, solidRaf = 0;
+  const solidOpBeeld = () => { if (!solidRaf) solidRaf = requestAnimationFrame(() => { solidRaf = 0; solid(); }); };
   const bind = () => {
     const s = scroller() || host;
     if (s === bound) return;
-    if (bound) bound.removeEventListener('scroll', solid);
-    s.addEventListener('scroll', solid, { passive: true });
+    if (bound) bound.removeEventListener('scroll', solidOpBeeld);
+    s.addEventListener('scroll', solidOpBeeld, { passive: true });
     bound = s;
     solid();
   };
@@ -348,7 +361,7 @@
   window.addEventListener('load', bind);
   setTimeout(bind, 1600);
   setTimeout(bind, 3000);
-  window.addEventListener('pagehide', () => { if (bound) bound.removeEventListener('scroll', solid); });
+  window.addEventListener('pagehide', () => { if (bound) bound.removeEventListener('scroll', solidOpBeeld); });
 
   /* Terugkeer naar dezelfde plek (bv. het Shorts-blok op de startpagina na de terugpijl op de Shorts-pagina).
      Bij een klik op een link of short bewaren we de scrollpositie; de startpagina leest die bij terugkeer
@@ -930,16 +943,24 @@ say('Dat lukte niet. Probeer het opnieuw, of schrijf je in via bagage.ghost.io.'
 });
 };
 /* kop verbergen bij naar beneden scrollen */
-let kopY = 0;
-document.addEventListener('scroll', e => {
-const sc = e.target === document ? document.scrollingElement : e.target;
-if (!sc || !(sc === document.scrollingElement || sc.id === 'main-layout-scroll')) return;
-const logo = document.querySelector('img[alt="NavLogo"]');
-const head = logo && logo.closest('.fixed');
+/* hooguit één keer per beeld en met de kop onthouden: minder rekenwerk tijdens het scrollen (december 2026) */
+let kopY = 0, kopSc = null, kopRaf = 0, kopEl = null;
+const kopStap = () => {
+kopRaf = 0;
+const sc = kopSc;
+if (!sc) return;
+if (!kopEl || !kopEl.isConnected) { const logo = document.querySelector('img[alt="NavLogo"]'); kopEl = logo && logo.closest('.fixed'); }
+const head = kopEl;
 if (!head) return;
 const y = sc.scrollTop;
 if (y < 80 || y < kopY - 6) { head.classList.remove('bagage-kop-weg'); kopY = y; }
 else if (y > kopY + 6) { head.classList.add('bagage-kop-weg'); kopY = y; }
+};
+document.addEventListener('scroll', e => {
+const sc = e.target === document ? document.scrollingElement : e.target;
+if (!sc || !(sc === document.scrollingElement || sc.id === 'main-layout-scroll')) return;
+kopSc = sc;
+if (!kopRaf) kopRaf = requestAnimationFrame(kopStap);
 }, { capture:true, passive:true });
 let shTimer = 0, lbTimer = 0;
 const labels = () => {
