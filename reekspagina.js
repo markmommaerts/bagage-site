@@ -430,6 +430,14 @@
     if (kort) vulPaneel(root.querySelector('#pan-kort'), kort, titelsVan(items, kort), kortW);
     else if (kortLos.length) vulPaneel(root.querySelector('#pan-kort'), season, kortLos, { ...kortW, perTitel:true });
 
+    /* Kijkperiode: reeksen.js veld tot (of data-tot op de pagina) → "Beschikbaar tot …" onder de toegangstekst */
+    const tot = String(entry.tot || cfg.tot || '').trim();
+    if (tot) root.querySelectorAll('.access-copy').forEach(c => {
+      const n = c.nextElementSibling;
+      if (n && n.classList.contains('access-tot')) { n.textContent = 'Beschikbaar tot ' + tot; return; }
+      c.after(el('p', 'access-tot', 'Beschikbaar tot ' + tot));
+    });
+
     /* Prijs en prijsvoordeel */
     const p = prijs(season);
     if (gratis) {

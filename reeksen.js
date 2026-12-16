@@ -28,6 +28,8 @@
    kaders  optioneel: beelden voor de vierkante contextkaarten van de partner (bv. Collectie · Verdieping ·
            Museum · Bezoek), in volgorde, zonder ?width=…; leeg ('') = huidig beeld laten staan.
            Formaat: 1000 × 1000 px JPEG (Image Processor: 1:1 · Contextkaart)
+   tot     optioneel: einde van de kijkperiode (afspraak met de partner, distributierechten), bv. '01/02/2029';
+           verschijnt als "Beschikbaar tot …" in het blok Bekijk de volledige reeks / het volledige dossier
    hero    optioneel, voor de grote dia bovenaan Home: { title, subtitle, tekst, image, type, beschikbaar }
            — enkel invullen wat anders moet dan hierboven
 
@@ -44,6 +46,7 @@ window.BAGAGE_REEKSEN = [
       logo:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/bfffc150-63be-45ce-8373-ee92c0bafcb1.png',
       site:'https://www.inflandersfields.be/' },
     tekst:'Hoe een continent dat zich onaantastbaar waande, stap voor stap in een totale oorlog belandde. Vijf delen met gerestaureerde archiefbeelden, samengesteld met In Flanders Fields Museum.',
+    tot:'01/02/2029',
     home:true,
     ids:['6acbbe9bf75648400cbb0473', '6a996b9cb6a6cc4adaee6a8b'] },
 
@@ -55,6 +58,7 @@ window.BAGAGE_REEKSEN = [
       logo:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/8d7ee51c-65e7-4484-aad9-c7fdd66b4fe0.png',
       site:'https://www.goodplanet.be/nl/' },
     tekst:'Vier natuurdocumentaires rond de blik van Yann Arthus-Bertrand: van de Middellandse Zee tot Marokko, over schoonheid, kwetsbaarheid en verantwoordelijkheid. Samengesteld met GoodPlanet.',
+    tot:'01/02/2029',
     home:true,
     ids:['6afec0f2a8754e911817345d'] },
 
@@ -66,6 +70,7 @@ window.BAGAGE_REEKSEN = [
       logo:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/3cecacfb-22c3-4dbc-966a-daf02ee9eca8.png',
       site:'https://museum-dereede.com/' },
     tekst:'Het leven en werk van Edvard Munch, de schilder van De Schreeuw, gelezen door het prisma van de natuur. Samengesteld met Museum De Reede.',
+    tot:'01/02/2029',
     home:false,
     ids:['6b06f24e7e3ae5e03eabd820'],
     shorts:[ /* media-id's van de Munch-shorts, zodra ze in de mediabibliotheek staan */ ],
@@ -80,6 +85,7 @@ window.BAGAGE_REEKSEN = [
     href:'https://bagage.store1.revidd.video/nl/pages/de-boom-die-het-bos-verbergt',
     image:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/01929e84-afd9-4441-88c9-637113ebc549.jpg',
     tekst:'Zes iconische bomen, zes bossen over de hele wereld. Telkens één opmerkelijke boom, maar het bos als geheel speelt de hoofdrol.',
+    tot:'01/02/2029',
     home:true,
     ids:['6af6df3a79f5c64d284f364c', '6aaa9359ef56438006250b3f'] },
 
@@ -88,6 +94,7 @@ window.BAGAGE_REEKSEN = [
     href:'https://bagage.store1.revidd.video/nl/pages/heilige-oorden',
     image:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/6270a665-ff99-458e-ac44-0adf9df28f97.jpg',
     tekst:'Van Jeruzalem tot Moskou: iconische christelijke bouwwerken en de bouwmeesters die telkens de grenzen van de techniek verlegden, op zoek naar hoogte en licht.',
+    tot:'01/02/2029',
     home:false,
     ids:['6ae5d76d7e11c8a635c0f059', '6ae5d8a67e11c8a635c0f49a'],
     shorts:['3746542', '3746545', '3746543', '3746544', '3746546'] }
