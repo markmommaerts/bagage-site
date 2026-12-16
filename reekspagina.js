@@ -135,34 +135,53 @@
     setTimeout(solid, 1500);
   })();
 
-  /* ---------- Terugknop: terug naar waar de bezoeker vandaan kwam ----------
-     Kwam je via de catalogus, Welkom, zoeken … dan wordt "← Alle reeksen & dossiers" bv. "← Terug naar de catalogus"
-     en brengt de knop je terug naar die pagina, op dezelfde plek. Rechtstreeks binnengekomen (bv. vanaf de site van
-     de partner): de knop blijft "Alle reeksen & dossiers". bagage-site.js houdt bij waar je vandaan kwam. */
+  /* ---------- Terugknop: terug naar de pagina waar de bezoeker vandaan kwam ----------
+     De knop gaat één stap terug in de geschiedenis en zegt waarheen: "← Terug naar de catalogus", "← Terug naar Welkom",
+     "← Terug naar Apocalyps WOI" … Hoe we weten waar je vandaan kwam:
+     - binnen de site zonder herladen (Revidd wisselt de pagina zelf): bagage-site.js noteert bij elke wissel van waar
+       naar waar; we gebruiken die notitie alleen als ze tijdens dit bezoek aan de site gemaakt is én naar deze pagina wijst;
+     - na een volledige paginalading (op een groot scherm de gewone weg): het vorige adres van de browser (referrer);
+     - via de terugknop of -veeg van de browser hier aangekomen: "← Terug".
+     Rechtstreeks binnengekomen (bv. vanaf de site van de partner, of een nieuw tabblad): de knop blijft een gewone link
+     "← Alle reeksen & dossiers". Vroeger won een oude notitie het van het echte vorige adres, waardoor de knop vaak
+     "Terug naar Welkom" zei terwijl je van elders kwam (december 2026). */
   (() => {
     const back = root.querySelector('.pk-back');
     if (!back) return;
     let top, van = '';
-    try { top = window.top; } catch { return; }
+    try { top = window.top; top.location.pathname; } catch { return; }
     try {
       const here = top.location.pathname;
+      const nav = (top.performance.getEntriesByType('navigation') || [])[0];
+      const volledig = nav && new URL(nav.name).pathname === here;          // deze pagina werd volledig geladen
       const rec = JSON.parse(top.sessionStorage.getItem('bagageVan') || 'null');
-      if (rec && rec.van && rec.van.split('?')[0] !== here && (rec.naar === here || Date.now() - rec.t < 30000)) van = rec.van;
-      if (!van && top.document.referrer) {
+      const vers = rec && rec.naar === here && rec.t >= top.performance.timeOrigin - 1000;
+      if (vers && rec.van) van = rec.van === '?' ? '?' : (rec.van.split('?')[0] !== here ? rec.van : '');
+      else if (volledig && nav.type === 'back_forward') van = '?';
+      else if (volledig && top.document.referrer) {
         const r = new URL(top.document.referrer);
         if (r.origin === top.location.origin && r.pathname !== here) van = r.pathname + r.search;
       }
     } catch { return; }
     if (!van || top.history.length < 2) return;
     const p = van.split('?')[0];
+    const zet = () => {
+    const reeks = (window.BAGAGE_REEKSEN || []).find(r => r.page && new RegExp('/pages/' + r.page + '/?$').test(p));
     const label =
       van === '?' ? 'Terug' :
       /\/pages\/catalogus\/?$/.test(p) ? 'Terug naar de catalogus' :
-      /\/pages\/partnerkeuze\/?$/.test(p) ? 'Alle reeksen & dossiers' :
+      /\/pages\/partnerkeuze\/?$/.test(p) ? 'Terug naar Reeksen & dossiers' :
       /\/pages\/shorts\/?$/.test(p) ? 'Terug naar de reels' :
+      /\/pages\/gratis-kijken-faq\/?$/.test(p) ? 'Terug naar Gratis kijken & FAQ' :
+      /\/pages\/over-ons\/?$/.test(p) ? 'Terug naar Over ons' :
       /\/search(\/|$)/.test(p) ? 'Terug naar je zoekresultaten' :
-      /^\/[a-z]{2}\/?$/.test(p) ? 'Terug naar Welkom' : 'Terug';
+      /^\/[a-z]{2}\/?$/.test(p) ? 'Terug naar Welkom' :
+      reeks ? 'Terug naar ' + reeks.title : 'Terug';
     back.textContent = '← ' + label;
+    return !!reeks;
+    };
+    /* reeksen.js kan nog onderweg zijn: dan straks nog eens, voor "Terug naar <reeks>" */
+    if (!zet() && /\/pages\//.test(p)) [800, 2500].forEach(ms => setTimeout(zet, ms));
     back.addEventListener('click', e => { e.preventDefault(); top.history.back(); });
   })();
 
