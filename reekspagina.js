@@ -159,7 +159,7 @@
       van === '?' ? 'Terug' :
       /\/pages\/catalogus\/?$/.test(p) ? 'Terug naar de catalogus' :
       /\/pages\/partnerkeuze\/?$/.test(p) ? 'Alle reeksen & dossiers' :
-      /\/pages\/shorts\/?$/.test(p) ? 'Terug naar de shorts' :
+      /\/pages\/shorts\/?$/.test(p) ? 'Terug naar de reels' :
       /\/search(\/|$)/.test(p) ? 'Terug naar je zoekresultaten' :
       /^\/[a-z]{2}\/?$/.test(p) ? 'Terug naar Welkom' : 'Terug';
     back.textContent = '← ' + label;
@@ -258,6 +258,17 @@
     if (!a) return;
     try { (window.parent !== window ? window.parent : window).sessionStorage.setItem('bagageShortsCurrent', a.dataset.uid); } catch (err) { /* geen opslag */ }
   });
+  /* december 2026: Shorts heet voortaan Reels; geplakte reekspagina's hoeven daarvoor niet opnieuw geplakt te worden */
+  (() => {
+    const sec = root.querySelector('.shorts-promo');
+    if (!sec) return;
+    const w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const t = n.nodeValue;
+      const nt = t.replace(/\bShorts\b/g, 'Reels').replace(/\bshorts\b/g, 'reels');
+      if (nt !== t) n.nodeValue = nt;
+    }
+  })();
   (async () => {
     const row = root.querySelector('.shorts-row');
     const entry = (window.BAGAGE_REEKSEN || []).find(r => r.page === cfg.pagina);
@@ -292,7 +303,7 @@
       im.addEventListener('load', () => { pic.style.backgroundImage = 'url("' + (im.currentSrc || im.src) + '")'; pic.classList.add('bg'); });
       pic.append(im, play);
       a.append(pic, el('span', 'short-name', v.name || ''));
-      a.setAttribute('aria-label', 'Bekijk de short: ' + (v.name || ''));
+      a.setAttribute('aria-label', 'Bekijk de reel: ' + (v.name || ''));
       ['pointerenter', 'touchstart', 'focus'].forEach(ev => a.addEventListener(ev, () => voorafLink(uid), { passive:true, once:true }));
       return a;
     }));
