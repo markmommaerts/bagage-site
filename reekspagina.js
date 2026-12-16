@@ -137,7 +137,7 @@
 
   /* ---------- Terugknop: terug naar de pagina waar de bezoeker vandaan kwam ----------
      De knop gaat één stap terug in de geschiedenis en zegt waarheen: "← Terug naar de catalogus", "← Terug naar Welkom",
-     "← Terug naar Apocalyps WOI" … Hoe we weten waar je vandaan kwam:
+     "← Terug naar Apocalyps WO1" … Hoe we weten waar je vandaan kwam:
      - binnen de site zonder herladen (Revidd wisselt de pagina zelf): bagage-site.js noteert bij elke wissel van waar
        naar waar; we gebruiken die notitie alleen als ze tijdens dit bezoek aan de site gemaakt is én naar deze pagina wijst;
      - na een volledige paginalading (op een groot scherm de gewone weg): het vorige adres van de browser (referrer);

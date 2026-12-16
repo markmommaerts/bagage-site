@@ -39,7 +39,7 @@
 window.BAGAGE_REEKSEN = [
 
   { page:'apocalyps-wo1', anker:'in-flanders-fields',
-    title:'Apocalyps WOI', type:'Reeks · 5 delen', soort:'reeks',
+    title:'Apocalyps WO1', type:'Reeks · 5 delen', soort:'reeks',
     href:'https://bagage.store1.revidd.video/nl/pages/apocalyps-wo1',
     image:'https://1577787583.rsc.cdn77.org/6a951185e6ab34ccc82b94a6/images/075d02cb-ff0e-4e60-94a1-689c37ba6557.png',
     partner:{ name:'In Flanders Fields Museum', plaats:'Ieper',
